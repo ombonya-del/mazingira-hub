@@ -1,3 +1,68 @@
+# Resources Watch — Review Log — 2026-11-30 (weekly firing)
+
+The weekly Resources Watch ran on 2026-11-30 and queued **8 genuinely new** climate / environmental-justice knowledge resources, deduped against all distinct drafts logged in prior runs (78 distinct URLs through 2026-11-23). All 8 were queued as drafts (`published=false`, `source=watch`, `category=Resources`) into Supabase (project `uueemckdoozsuowcqkhl`) via a connected Chrome (same-origin POST to `/rest/v1/resources`, public anon key only) and each returned **HTTP 201**. The Mac device shell still cannot reach Supabase, and the cloud container egress proxy also 403s these hosts, so verification was done with WebFetch. Replay commands: `scripts/queue-resources-2026-11-30.sh`. Each URL was fetched and confirmed to load with real, substantive content before queueing. Dropped this week: CISL 'Beyond the Illusion of Innovative Climate Finance' (URL 302-redirects to a generic group page), ICPAC State of Climate 2025 (already logged), PICAN COP30 Analysis (Pacific-focused, off the Kenya/E-Africa/pan-African mandate), and Climate Strategies 'Unlocking a Just Transition in Kenya' (same brief/subtitle/authors as the EfD item already logged). Theme this week: post-COP30 (Belem) outcomes for Africa, current Kenyan policy/finance, and East-Africa adaptation & climate-mobility.
+
+## Verified new resources (8) — 2026-11-30
+
+### 1. Post-COP30: Outcomes on Communities, Agroecology, Carbon Markets & Response Measures
+- **Source:** Kenya Platform for Climate Governance (KPCG) & PACJA
+- **Type:** Policy brief / COP30 outcomes summary (Dec 2025)
+- **URL:** https://pacja.org/wp-content/uploads/2025/12/Cop-30-Belem-Outcomes-and-Project-Priorities.pdf
+- **Why:** Kenya/pan-African civil-society reading of COP30 (Belem) outcomes on communities, agroecology, carbon markets, response measures and finance — directly actionable for Kenyan climate-justice groups.
+- **Verified:** fetched directly — HTTP 200, ~8.9k chars full text; title confirmed, authored by KPCG with Act for Change Trust, Fastenaktion, PACJA and FES Kenya.
+
+### 2. After Belém: Securing a Just Technology Transition Pathway for Africa
+- **Source:** Africa Policy Research Institute (APRI) — author Serwah Prempeh
+- **Type:** Analysis (DOI 10.59184/sa026.04), Mar 2026
+- **URL:** https://afripoli.org/after-belem-securing-a-just-technology-transition-pathway-for-africa
+- **Why:** Pan-African analysis of what COP30 delivered on technology transfer — the Belem Technology Implementation Programme, the revamped CTCN and a proposed Just Transition Mechanism — through an African technology-justice lens.
+- **Verified:** fetched directly — HTTP 200, full article read; published 16 Mar 2026, modified 18 Jun 2026.
+
+### 3. National Environment Policy 2026 (First Draft)
+- **Source:** Government of Kenya — State Department of Environment & Climate Change
+- **Type:** Draft national policy (public-consultation draft), 1 Oct 2026
+- **URL:** https://environment.go.ke/sites/default/files/2026-10/National%20Environment%20Policy%202026%20First%20Draft%201%20October%202026%20%28PDF%29.pdf
+- **Why:** The proposed replacement for Kenya's 2013 national environment policy — devolved governance, sector chapters and climate/energy topics. A primary, current Kenyan policy reference now open for consultation.
+- **Verified:** fetched directly — HTTP 200, ~138k-char PDF; cover 'National Environment Policy (2026)', marked First Draft, dated 1 October 2026.
+
+### 4. Achieving a Just Energy Transition in Kenya's Electricity Sector: The Role of Policy Coherence
+- **Source:** Stockholm Environment Institute (SEI) — Muhoza, Osano & Dzebo
+- **Type:** Report, 27 Nov 2025
+- **URL:** https://www.sei.org/publications/achieving-just-energy-transition-kenyas-electricity-policy-coherence/
+- **Why:** Analyses coherence between Kenya's energy, climate and poverty/inequality goals in the electricity transition (renewables vs affordability) — a just-transition evidence resource for Kenya.
+- **Verified:** landing page fetched — HTTP 200, title/authors/date confirmed; links the full SEI report PDF.
+
+### 5. Climate Finance Analysis: Its Implications for Children in Kenya
+- **Source:** UNICEF Kenya
+- **Type:** Report, May 2026
+- **URL:** https://www.unicef.org/kenya/reports/climate-finance-analysis
+- **Why:** Examines how Kenya's climate finance reaches children and child-critical sectors (education, health, social protection) and argues for rebalancing — an equity/climate-justice finance resource.
+- **Verified:** landing page fetched — HTTP 200; report named 'Climate Finance Analysis: Its Implications for Children in Kenya', page modified 2 Jun 2026.
+
+### 6. Climate Change, Mobility and Conflict Dynamics: Country Brief — Kenya
+- **Source:** Mixed Migration Centre (MMC) — EU-funded MECMEA project
+- **Type:** Country brief (research/policy brief), Apr 2026
+- **URL:** https://mixedmigration.org/wp-content/uploads/2026/03/429_Country-Brief_Kenya_Climate-Change-Mobility-and-Conflict-Dynamics.pdf
+- **Why:** Survey of 1,067 Somali/Ethiopian refugees and migrants in Moyale, Garissa and Mandera; finds drought drives climate-linked mobility and that climate stress worsens conflict — Kenya climate-mobility evidence.
+- **Verified:** fetched directly — HTTP 200, ~71.8k chars; cover 'Climate Change, Mobility, and Conflict Dynamics: Country Brief – Kenya', April 2026.
+
+### 7. Climate Adaptation and Disaster Risk Reduction Across Greater Eastern Africa
+- **Source:** Mashariki Research and Policy Centre (MRPC) — Dr Luchetu Likaka
+- **Type:** Policy commentary ('Mashariki Today'), 2026
+- **URL:** https://masharikirpc.org/climate-adaptation-and-disaster-risk-reduction-across-greater-eastern-africa/
+- **Why:** Argues Greater Horn El Nino-season forecasts are not converting into timely preparedness; recommends shared thresholds, flood-displacement planning and forecast-based finance — East-Africa DRR resource.
+- **Verified:** fetched directly — HTTP 200, full article read; dated 7 Sep 2026 (a same-titled 10 Nov 2026 item appears in the sidebar).
+
+### 8. Tracking Finance for Locally Led Climate Action in Kenya
+- **Source:** Alliance of Bioversity International and CIAT
+- **Type:** Report
+- **URL:** https://alliancebioversityciat.org/publications-data/tracking-finance-locally-led-climate-action-kenya-existing-initiative-challenges
+- **Why:** Reviews how Kenya tracks climate finance reaching counties and communities (budget tagging, CFIS) and the reporting/data gaps — a locally-led-adaptation finance-transparency resource.
+- **Verified:** landing page fetched — HTTP 200; title/abstract confirmed ('Tracking finance for locally led climate action in Kenya: Existing initiative, challenges and recommendations').
+
+
+---
+
 # Resources Watch — Review Log — 2026-11-23 (weekly firing)
 
 The weekly Resources Watch ran on 2026-11-23 and queued **6 genuinely new** climate / environmental-justice knowledge resources, deduped against all **66** distinct drafts logged in prior runs (through 2026-11-16). All 6 were queued as drafts (`published=false`, `source=watch`, `category=Resources`) into Supabase (project `uueemckdoozsuowcqkhl`) via a connected Chrome (same-origin POST to `/rest/v1/resources`, public anon key only) and each returned **HTTP 201**. The Mac device shell still cannot reach Supabase (host not on the device egress allowlist; `curl` -> HTTP 000). Replay commands: `scripts/queue-resources-2026-11-23.sh`. Each URL was fetched and confirmed to load with real, substantive content before queueing. Theme this week: post-COP30 (Belem) outcome synthesis for Africa, plus Kenya/East-Africa gender-health-disability climate-justice resources.
@@ -626,3 +691,35 @@ rows, so dedupe for media briefs relies on this log; deduped against all previou
    https://x.com/AJEnglish/status/2091733251283116179
 5. **Kenya's forest law battle: conservation gains or threat to protected lands?** — @katibainstitute · 2026-07-23
    https://x.com/katibainstitute/status/2080201266194727036
+
+---
+
+## Run 2026-11-23 (3×/day CoalHub sweep, ~14:12 EAT slot) — 3 Media-brief drafts queued
+
+POSTed to `resources` (category="Media briefs", published=false, source=watch) via connected
+Chrome. Each returned HTTP 2xx — awaiting admin Accept/Reject. Note: anon cannot read draft
+rows, so dedupe for media briefs relies on this log; deduped against all previously logged URLs.
+All three are international outlets' COP31 coverage.
+
+1. **COP31: UN climate summit collapses as nations fail to agree fossil-fuel phase-out** — @CNN · 2026-11-22
+   https://x.com/CNN/status/2124509629241577976
+2. **EU formally rejects COP31 draft deal that omits fossil fuels** — @euronews · 2026-11-22
+   https://x.com/euronews/status/2124481117461815299
+3. **COP31 president: final draft won't be approved; talks may suspend to 2027 Ethiopia summit** — @SkyNews · 2026-11-22
+   https://x.com/SkyNews/status/2124468883188764922
+
+
+---
+
+## Run 2026-11-27 (3×/day CoalHub sweep, ~09:12 EAT slot) — 3 Media-brief drafts queued
+
+POSTed to `resources` (category="Media briefs", published=false, source=watch) via connected Chrome.
+Each returned HTTP 201 — awaiting admin Accept/Reject. Note: anon cannot read draft rows, so dedupe for
+media briefs relies on this log; deduped against all previously logged URLs.
+
+1. **A decade of curfew in Lamu and its toll on fishing, trade and livelihoods** — @katibainstitute · 2026-07-23
+   https://x.com/katibainstitute/status/2080221564071825530
+2. **One shot as chaos erupts at public meeting on Sh1tn Siaya nuclear plant plan** — @NationAfrica · 2026-07-26
+   https://x.com/NationAfrica/status/2081240595977343463
+3. **Invasive birds descend on Nairobi's Burma Market** — @NationAfrica · 2026-08-06
+   https://x.com/NationAfrica/status/2085369687421194285
