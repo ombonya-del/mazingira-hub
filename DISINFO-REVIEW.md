@@ -15,6 +15,80 @@ Classification key: `vf` = false / bad-faith (red) · `vm` = misleading (amber) 
 
 ---
 
+## 2026-11-30 — 4 new drafts queued
+
+Queue script: `scripts/queue-disinfo-2026-11-30.sh`. All four written to Supabase as drafts via the
+connected Chrome (same-origin POST /rest/v1/disinfo_items, 201) — the Mac device-bridge shell could not
+reach supabase.co this run (curl 403 from the proxy on CONNECT), so Chrome was the writer. Status:
+**awaiting admin review**. Deduped against the currently-published `disinfo_items` (56 rows read via
+anon GET — none of the four source URLs or narratives present) and the full prior log (2026-09-19 →
+2026-11-23, ~37 narratives). Spread this run across four distinct mechanisms the scan had not yet filed,
+timed to the current East African El Niño floods and the just-concluded COP31 (Antalya, Türkiye, Nov 2026):
+attribution-denial of Africa's floods/droughts, post-COP31 "the UN gave up / 1.5°C was arbitrary"
+defeatism, the "record coal proves the transition failed" cherry-pick, and single-cause denial of
+climate's role in Horn-of-Africa displacement. These are distinct from earlier items: #1 denies the
+attribution itself (vs. the Nov cloud-seeding/HAARP conspiracy and the "El Niño = guaranteed floods
+everywhere" overstatement); #2 is the specific political "UN gave up / target is arbitrary" framing tied
+to a real event (vs. the generic "irreversible doomism" of 2026-11-16); #3 cherry-picks a coal metric
+(vs. the "renewables can't power Africa / energy apartheid" item of 2026-11-23); #4 denies climate as a
+driver of migration (a new impact area for the scan).
+
+1. **Climate denial / attribution denial (`vf`) — "Climate change hasn't altered Africa's flood and drought patterns; the floods are just normal recurring weather"**
+   - Narrative (climate-skeptic outlets — ClimateRealism, Watts Up With That, Climate Change Dispatch, 2026,
+     responding to African flood coverage): attribution studies "prove nothing" and Kenya/East Africa's
+     deadly floods are just the region's normal cycles, with no climate signal.
+   - Fuller picture: a warmer atmosphere holds ~7% more moisture per °C, so downpours fall harder. World
+     Weather Attribution (Imperial College Grantham Institute + partners) found climate change AND rapid
+     unplanned urbanisation worsened the 2024 East African floods that killed hundreds in Kenya/Tanzania;
+     WWA also found the 2020–2023 Horn of Africa drought "would not have happened" without human warming
+     (made ~100× more likely via higher evaporation). Kenya's drought→deadly-floods "climate whiplash" is
+     the intensifying both-ends pattern the science predicts. "Just recurring weather" ignores that warming
+     is loading the dice.
+   - Source: ClimateRealism (narrative); WWA / Imperial College (context) —
+     https://climaterealism.com/2026/02/no-al-jazeera-climate-change-hasnt-altered-africa-flood-or-drought-patterns/
+
+2. **Defeatism / misleading framing (`vm`) — "COP31 collapsed and the UN gave up on 1.5°C — it was always arbitrary, so there's no point cutting emissions"**
+   - Narrative (post-COP31, Antalya Nov 2026; amplified from a CLINTEL piece "At COP31 even the UN is giving
+     up"): the UN has abandoned 1.5°C, the target was a made-up political number, the process is dead.
+   - Fuller picture: acknowledging likely overshoot ≠ abandoning the goal. UNEP Emissions Gap Report 2026
+     (Oct 2026) treats overshoot as expected but focuses on minimising its size/duration, with a possible
+     return below 1.5°C by 2100 — because every fraction of a degree avoided reduces harm. Current pledges →
+     ~2.6°C, current policies → ~2.8°C, so the fight is over how far past 1.5°C we go. 1.5°C comes from IPCC
+     risk science, not convenience (2°C vs 1.5°C = far worse heat, water stress, crop loss, reef collapse);
+     for East Africa that gap is droughts, failed harvests, floods. The real finding is the opposite of
+     surrender: pledges aren't being turned into fast-enough cuts.
+   - Source: Climate Fact Checks (fact-check); UNEP EGR 2026 (context); CLINTEL (narrative) —
+     https://climatefactchecks.org/un-cop31-and-climate-action-separating-viral-claims-from-facts/
+
+3. **Cherry-picking / misleading framing (`vm`) — "Record coal use in 2026 proves the energy transition has failed, so Africa may as well keep burning fossil fuels"**
+   - Narrative (energy-policy / skeptic commentary, COP31 period): the IEA's record 2026 coal figure shows
+     renewables aren't replacing fossils and the transition is a failure.
+   - Fuller picture: one real number, no context. IEA projects record coal (~8.94 Bt, +~1.2% on 2025) but
+     attributes the rise to short-term pressures — tighter gas supply amid Middle East tensions, higher
+     cooling demand, reduced hydropower during this El Niño — not to renewables failing. In the same window
+     the IEA records ~800 GW of new renewables added in 2025 (>600 GW solar PV) and ~733 GW expected in 2026,
+     the second-highest annual total ever. Coal and renewables both rise because electricity demand is still
+     growing; an incomplete transition isn't a failed one. For Africa the cheapest access route is now
+     solar/mini-grids, not new coal.
+   - Source: IEA Coal Mid-Year Update 2026 & Global Energy Review 2026, via Climate Fact Checks —
+     https://climatefactchecks.org/un-cop31-and-climate-action-separating-viral-claims-from-facts/
+
+4. **Needs context / single-cause denial (`vc`) — "Climate change isn't driving Horn of Africa migration — it's only conflict and poverty"**
+   - Narrative (climate-skeptic outlets — ClimateRealism, 2026): climate plays no role in Somali/Horn
+     displacement; blaming it is just a pretext to extract climate finance from the West.
+   - Fuller picture: conflict and poverty ARE major drivers — but excluding climate entirely is the
+     misleading move. Scientists treat climate as a "risk multiplier" compounding those drivers. WWA found
+     the 2020–2023 Horn drought (which displaced well over a million in Somalia alone, per UN agencies)
+     would not have happened without human warming, ~100× more likely. IPCC AR6 concludes with high
+     confidence that climate impacts are already contributing to humanitarian crises and involuntary
+     movement in Africa, by compounding conflict/poverty/weak governance — not in isolation. Honest framing
+     is "both, amplifying each other," not either/or; "conflict OR climate" is used to argue Africa deserves
+     no climate finance — a political conclusion, not a scientific one.
+   - Source: ClimateRealism (narrative); WWA / IPCC AR6 / UNHCR (context) —
+     https://climaterealism.com/2026/03/sorry-the-new-republic-climate-change-isnt-causing-somali-migration-civil-strife-and-poverty-are/
+
+---
+
 ## 2026-11-23 — 4 new drafts queued
 
 Queue script: `scripts/queue-disinfo-2026-11-23.sh`. All four written to Supabase as drafts via the
