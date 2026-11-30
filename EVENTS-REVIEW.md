@@ -1,5 +1,37 @@
 # Events Watch — Admin Review Queue
 
+**Run date (TODAY): 2026-11-30**
+Coalition: MazingiraKenya · Prepared by: Events Watch (automated, device-bound)
+Scope: upcoming climate & environmental-justice events on or after 2026-11-30, relevant to Kenya/East Africa, pan-Africa, or globally significant to African climate justice.
+
+> ✅ **Queueing status:** 1 NEW verified event below was written **straight to Supabase as a draft (`published=false`, `source=watch`)** via the connected-Chrome write path — the insert returned **HTTP 201**. Review and Accept/Reject it in **admin → Events review**. Nothing is public until an admin Accepts. (The Mac device-bridge shell could not reach Supabase this run — `node` fetch returned "fetch failed", host blocked by the proxy — so the connected Chrome was used as the writer, as designed.)
+
+**Verification notes:** The queued item was confirmed against the organiser site and is future-dated (on/after 2026-11-30). **African Energy Week (AEW) 2027** — 4–8 Oct 2027, CTICC 1 & 2, Cape Town, South Africa, convened by the African Energy Chamber — dates and venue confirmed verbatim on the organiser site (aecweek.com homepage "4-8 October 2027 | CTICC 1 & 2" and FAQ "at the CTICC 1 and CTICC 2, Cape Town, South Africa"); the continent's largest energy policy/investment platform (theme "Shaping the Future of African Energy" / "Invest in African Energies"). **Scope note for admin:** this is an energy-investment convening (oil, gas & power) where the just-energy-transition angle is one strand — queued as a draft so the admin can judge fit; reject if considered too industry-focused. (Precedent: African Energy Week 2026 was queued in the 2026-09-19 run; AEW 2027 is the next, not-previously-logged edition.)
+
+**Candidates reviewed and dropped this run:** COP32 (UNFCCC, Addis Ababa) — dates have now firmed to **8–19 Nov 2027** (cop32addisababaethiopia.com / IISD), but COP32 is **already in the review queue** (2026-09-29 run, then "Nov 2027 provisional"); a firmed date is not a re-queue (same rule applied to the ESG & Climate Africa Summit when its date slipped). Enlit Africa 2027 (formerly African Utility Week, Cape Town) — only aggregator-sourced listings, no firm organiser date found + utility-industry trade show, out of core scope. Africa Energy Indaba 2027 (2–4 Mar 2027, Cape Town) — **already queued** (2026-10-19 run). World Water Forum 11th 2027 / IWRA XX World Water Congress (Istanbul, 2027) — not sufficiently African climate-justice-focused. UNECE Water Convention MOP11 (Dakar, 2027) — no firm dates + UN convention meeting, previously dropped. UN 2026 Water Conference (Abu Dhabi, 8–10 Dec 2026, co-hosted w/ Senegal) — previously dropped as not sufficiently African-climate-justice-focused. Minamata COP-7 (Geneva, 6–10 Sep 2027) — Geneva, not African-focused. UNEA-8 (Nairobi, 6–10 Dec 2027) — **already queued** (2026-09-29 run). GLF Africa 2027, Africa Food Systems Forum 2027, Adaptation Futures 2027 (9th ed.), APAC/IUCN Africa Protected Areas Congress 2027, Climate Chance Africa 2027, Mission 300 Africa Energy Summit 2027, Africa Climate Week 2027, AMCEN-21, SEforALL Global Forum 2027 — **no firm public dates published yet** (skipped per verified-firm-date rule). No standalone "Africa Climate Summit 3" for 2027 — folded into COP32 Addis Ababa.
+
+---
+
+## Drafts queued this run (1) — published=false, source=watch
+
+| # | Event | Date(s) | Location | Mode | Host | Status |
+|---|-------|---------|----------|------|------|--------|
+| 1 | African Energy Week (AEW) 2027 | 4–8 Oct 2027 | CTICC 1 & 2, Cape Town, South Africa | In person | African Energy Chamber | INSERTED 201 |
+
+**New this run (not previously logged):** the 1 item above.
+
+**Dedupe:** Checked against the 2026-11-23 run (ACSJ 2027), 2026-11-16 (Solar Africa Kenya 2027, Lagos Climate Week 2027, SETAC Africa 13th 2027), 2026-11-09 (UNESCO WCESD 2027, Intersolar Africa 2027, What Works Climate Solutions Summit 2027), 2026-10-26 (2nd Africa Clean Cooking Summit, AGES 2027, BACE 2027), 2026-10-19 (Global Youth Summit for Climate Change, 5th African Symposium on Climate Change Adaptation, Africa Energy Indaba 2027), and the 2026-10-09 / 09-29 / 09-22 / 09-19 runs — **none re-queued**. African Energy Week 2027 has not appeared in any prior run (only AEW **2026** was logged, in 2026-09-19). COP32's firmed dates and Africa Energy Indaba 2027 / UNEA-8 were all confirmed as already-in-queue and **not** re-inserted.
+
+Reproducible record: `scripts/queue-events-2026-11-30.sh`.
+
+*Approved events go live only when a human admin clicks Accept in the admin Events review tab. This log is a draft queue, not a publication.*
+
+---
+
+<!-- ================= PREVIOUS RUNS BELOW ================= -->
+
+# Events Watch — Admin Review Queue
+
 **Run date (TODAY): 2026-11-23**
 Coalition: MazingiraKenya · Prepared by: Events Watch (automated, device-bound)
 Scope: upcoming climate & environmental-justice events on or after 2026-11-23, relevant to Kenya/East Africa, pan-Africa, or globally significant to African climate justice.
@@ -26,7 +58,6 @@ Reproducible record: `scripts/queue-events-2026-11-23.sh`.
 
 ---
 
-<!-- ================= PREVIOUS RUNS BELOW ================= -->
 
 # Events Watch — Admin Review Queue
 
