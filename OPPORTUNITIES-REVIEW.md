@@ -1,3 +1,74 @@
+# Opportunities Watch — Review Log — 2026-12-08
+
+MazingiraKenya coalition · weekly scan of **currently-open** climate & environmental-justice opportunities relevant to Kenya / East Africa / pan-African climate justice. All deadlines below are **on or after 2026-12-08**. New items are **written straight into Supabase as drafts (published=false)** via the connected-Chrome JS write path and now await admin Accept/Reject in **admin → Opportunities review**. Nothing here is public until an admin accepts.
+
+> ✅ **Queueing status:** 6/6 new drafts inserted successfully (HTTP 201) via the connected-Chrome write path (Browser 1), POSTed from the `hub.mazingirakenya.org` origin. The Mac device shell and the cloud container remain proxy-blocked from `uueemckdoozsuowcqkhl.supabase.co` (curl → HTTP 000, exit 56), so the browser JS `fetch` is again the reliable writer. Re-runnable commands: `scripts/queue-opportunities-2026-12-08.sh`.
+
+## New verified-open opportunities queued (6)
+
+### 1. Green RISE East Africa Fellowship 2027 — Green-entrepreneur leadership fellowship
+- **Funder / host:** Acumen Academy (delivered by Acumen Canada with Acumen Fund, Inc.), in partnership with the Mastercard Foundation
+- **Type:** Fellowship — 6-month hybrid leadership programme. No cash stipend; Acumen covers programme costs incl. lodging/food/transport for in-person immersives. Separate follow-on project funding ("Angels Green RISE Africa") by later application.
+- **Deadline:** 22 Dec 2026 (info session 2 Dec passed; selection conference 17–20 Feb 2027; cohorts start Apr/Jun 2027)
+- **Eligibility:** Entrepreneurs **based and operating in Burundi, Ethiopia, Kenya, Rwanda, Somalia, South Sudan, Tanzania or Uganda** — Kenya explicitly eligible. Green-focused enterprise that reduces poverty, with **≥5 full-time employees**, traction over the last 12 months, ≥5 years' professional experience, age 18+, English proficiency. ⚠️ **Scope note:** targets established green SMEs (enterprise-leaning), not grassroots CBOs; queued for admin judgment as an East-Africa-specific green fellowship (cf. Officially Green Fellowship, previously queued).
+- **URL:** https://fellowship.acumenacademy.org/green-rise-east-africa-fellowship
+- **Verified:** directly on fellowship.acumenacademy.org — applications OPEN, deadline 22 Dec 2026, East-Africa 8-country eligibility incl. Kenya.
+
+### 2. Nairobi Summer School on Climate Justice 2027 (NSSCJ) — Cohort VI
+- **Funder / host:** Pan Africa Climate Justice Alliance (PACJA); partner logos incl. PACJA, Sida, Dutch Ministry of Foreign Affairs
+- **Type:** Youth climate-justice capacity-building call / summer school — hybrid (virtual pre-training + residential 20 Jun–3 Jul 2027, Addis Ababa). **Limited full and partial scholarships** awarded competitively (amounts not stated). ~500 participants; selected alumni may be considered for COP32 engagement (Nov 2027, not guaranteed).
+- **Deadline:** **Jan 2027** — the official Cohort VI call gives only the month ("January 2027: Applications close"); exact day not published. ⚠️ Admin to confirm exact close date via application@nsscj.org before publishing a day.
+- **Eligibility:** Ages 18–35; indigenous/marginalised communities, grassroots climate-justice movements, youth & women's groups, civil society, academia, research or policy; O-level or equivalent; English and/or French & Portuguese; valid passport for non-Ethiopians. No country restriction — Kenyans eligible (use the "international applicants" form). **Strong fit** — PACJA is a core pan-African climate-justice body (cf. ACA Ambassador Programme, previously queued).
+- **URL:** https://www.nsscj.org/cohort-vi-call-for-applications/
+- **Verified:** directly on nsscj.org (call published/modified 13 Nov 2026) — applications OPEN, close Jan 2027.
+
+### 3. Climate Action & Youth Resilience Grants Programme 2026 — Sanofi Foundation
+- **Funder / host:** Sanofi Foundation
+- **Type:** Grant (two-stage: concept note → invited full proposal). €50,000–€100,000 per project per year, 12–24 months; ≥80% of budget to direct local activities, ≤20% overhead/salaries.
+- **Deadline:** **Concept notes close 11 Dec 2026, 23:00 CET** ⚠️ *very tight — 3 days from this run; admin to action immediately.* Full proposals (invited only) due 5 Feb 2027; invitations by 11 Jan 2027.
+- **Eligibility:** Applicants based in one of **Chad, Ethiopia, Kenya, Malawi, Senegal, Uganda or Zimbabwe** — Kenya explicitly eligible. Youth-led orgs, CBOs, local NGOs, and national/regional/international NGOs with local involvement. Government-led projects not supported. ⚠️ **Scope note:** climate-**health** adaptation (resilience to the health impacts of climate change); explicitly **excludes mitigation** (CO2 reduction, carbon, energy). Admin to weigh the health framing.
+- **URL (apply portal):** https://www.cybergrants.com/sanofi_foundation/CCH_concept (call PDF: foundation-sanofi.com)
+- **Verified:** directly in the Sanofi Foundation 2026 call PDF — concept window OPEN since 10 Nov 2026, closes 11 Dec 2026; Kenya listed among 7 eligible countries.
+
+### 4. Conservation, Food & Health Foundation Grant 2026/27
+- **Funder / host:** Conservation, Food & Health Foundation (administered by GMA Foundations, Boston)
+- **Type:** Grant (concept/LOI → invited full proposal). No fixed min/max; "most grants fall in the US$25,000–50,000 per year range"; 1–2 years. Does not fund overhead/indirect costs.
+- **Deadline:** **Concept applications close 22 Dec 2026** (window opened 15 Oct); proposal invitations 15 Jan 2027, full proposals due 15 Feb 2027. (A later cycle has a 15 Jun concept deadline.)
+- **Eligibility:** Local/state/regional organisations in **Africa**, Asia, Caribbean, Latin America and the Middle East where projects are based — Kenya-based NGOs/universities eligible. Government agencies and religious orgs only as partners, not direct grantees. One proposal per org per calendar year. **Conservation** field of interest covers biodiversity, climate-change mitigation, local conservation capacity, and engaging local communities & indigenous peoples.
+- **URL:** https://cfhfoundation.grantsmanagement08.com/ (portal: grantinterface.com/Home/Logon?urlkey=gma)
+- **Verified:** directly on the CFH Foundation guidelines/how-to-apply pages — concept window OPEN, closes 22 Dec 2026; Africa in scope. (Prior run 2026-11-09 dropped this as "unverifiable, no open deadline" — now verified with a dated open window, hence newly queued.)
+
+### 5. IKI Small Grants — 8th Call for Proposals (Nature-based Solutions)
+- **Funder / host:** International Climate Initiative (IKI) of the German Federal Ministry (BMUKN); implemented via GIZ, IKI office run by ZUG gGmbH
+- **Type:** Grant — small grants for local organisations; **up to €200,000 per project**. Thematic focus: nature-based solutions matching ≥1 IKI area (GHG reduction, adaptation, natural carbon sinks, biodiversity).
+- **Deadline:** **Registration open until 8 Jan 2027.** ⚠️ Admin to confirm on iki-small-grants.de whether "registration" equals the full application deadline.
+- **Eligibility:** Local organisations **based in an ODA-eligible country** (OECD-DAC list — Kenya is DAC-eligible) with **average annual turnover €60,000–€500,000**. ⚠️ **Distinct from IKI Medium Grants 2026** (already queued, 12 Jan 2027) — this is the separate IKI *Small* Grants programme with a lower turnover ceiling, suited to grassroots/community orgs.
+- **URL:** https://iki-small-grants.de/funding/ (announcement: international-climate-initiative.com, dated 15 Nov 2026)
+- **Verified:** directly on the IKI news page — 8th call OPEN, registration closes 8 Jan 2027, up to €200k, ODA-eligible local orgs.
+
+### 6. Commonwealth Blue Charter Incubator — Round II
+- **Funder / host:** Commonwealth Secretariat (co-funders: Prince Albert II of Monaco Foundation, CAF, Commonwealth Fund for Technical Cooperation)
+- **Type:** Grant — £20,000–£50,000 per project, 6–18 months; 10–15 projects selected by Q2 2027. Ocean-climate nexus: pollution, marine ecosystems, blue economy, fisheries.
+- **Deadline:** **Extended to 21 Dec 2026, 23:59 GMT.**
+- **Eligibility:** All 56 Commonwealth member countries (Kenya is a member → eligible); up to 2 applications per country. ⚠️ **Major limitation:** the **lead applicant must be a national/sub-national government entity** (ministry, department, agency or public body) — NGOs and academic groups may only be **partners**. Queued for admin judgment given the coalition is civil-society; relevant for Kenyan coastal/blue-carbon work via a government-led consortium.
+- **URL:** https://thecommonwealth.org/commonwealth-blue-charter-incubator-round-2 (apply: surveymonkey.com/r/BCIRoundII)
+- **Verified:** directly on thecommonwealth.org — call OPEN, extended to 21 Dec 2026; government-entity-lead requirement confirmed.
+
+## Checked and DROPPED this run (closed, out of scope, unverifiable, or already logged)
+- **Nature Culture Fellowship 2027 (NCF)** — deadline **1 Dec 2026 → CLOSED** before this run (queued in the 2026-11-16 run).
+- **GEF Small Grants Programme — Ethiopia** (31 Dec 2026, up to US$75,000) — Ethiopian NGOs only; out of region (Kenya not eligible; dropped in prior runs too).
+- **Kunming Biodiversity Fund 2026** (UNEP/UNDP MPTF; up to US$800,000) — call publicised Aug 2026; official UNEP page unreadable (HTTP 4xx) and no open deadline verifiable → not queued (unverifiable / likely closed). Re-check for a 2027 call.
+- **Mountains ADAPT small grants (EAC)** (UNEP) — official UNEP page unreadable (HTTP 4xx); prior first call closed 15 Sep 2026; no verifiable open second call → not queued (unverifiable).
+- **MoveNow Social Innovation Challenge** (Allianz/Social Shifters, 18 Dec 2026, US$90k, global) — broad youth social-innovation, not specifically climate/environmental-justice → out of core scope.
+- **Grassroots Human Security Projects in Kenya** (Embassy of Japan, 31 Jan 2027, up to KSH 15m) — Kenya-specific but human-security/water-sanitation/agriculture-fishery framing, not climate/env-justice → out of scope.
+- **Avery Dennison Foundation** (education/environment/livelihoods, rolling) & **Rufford Small Grants** (rolling, already logged in prior runs) — too broad / already logged; deduped.
+- **Enabel "Green Competences in Teacher Training" Sub-Saharan Africa** (6 Dec 2026 → CLOSED) and **Climate Intervention Environmental Impact Fund** (1 Dec 2026 → CLOSED) — deadlines passed before this run.
+- **Already queued/logged in prior runs and still open** (deduped, not re-queued): Africa Youth Climate Fund (15 Jan 2027), Officially Green Global Fellowship 2027 (7 Jan 2027), Keeling Curve Prize 2027 (15 Jan 2027), IKI **Medium** Grants 2026 (12 Jan 2027).
+
+_Approved items go live only when a human admin clicks Accept in admin → Opportunities review._
+
+---
+---
 # Opportunities Watch — Review Log — 2026-11-16
 
 MazingiraKenya coalition · weekly scan of **currently-open** climate & environmental-justice opportunities relevant to Kenya / East Africa / pan-African climate justice. All deadlines below are **on or after 2026-11-16**. New items are **written straight into Supabase as drafts (published=false)** via the connected-Chrome JS write path and now await admin Accept/Reject in **admin → Opportunities review**. Nothing here is public until an admin accepts.
