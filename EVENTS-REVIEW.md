@@ -1,5 +1,37 @@
 # Events Watch — Admin Review Queue
 
+**Run date (TODAY): 2026-12-08**
+Coalition: MazingiraKenya · Prepared by: Events Watch (automated, device-bound)
+Scope: upcoming climate & environmental-justice events on or after 2026-12-08, relevant to Kenya/East Africa, pan-Africa, or globally significant to African climate justice.
+
+> ✅ **Queueing status:** 1 NEW verified event below was written **straight to Supabase as a draft (`published=false`, `source=watch`)** via the connected-Chrome write path — the insert returned **HTTP 201**. Review and Accept/Reject it in **admin → Events review**. Nothing is public until an admin Accepts. (The Mac device-bridge shell could not reach Supabase this run — `curl` returned HTTP 000 / exit 56, host blocked by the proxy — so the connected Chrome was used as the writer, as designed.)
+
+**Verification notes:** The queued item was confirmed against the organiser site and is future-dated (on/after 2026-12-08). **ARFSD-13 — Thirteenth Session of the Africa Regional Forum on Sustainable Development** — main session **27–29 Apr 2027** (preliminary events 23–26 Apr 2027), UN Conference Centre, Addis Ababa, Ethiopia, **Hybrid** — confirmed verbatim on the UNECA event page (uneca.org/arfsd2027): "27-29 April 2027", "Hybrid: in person and online", jointly organised by UNECA, the African Union Commission, the African Development Bank and UN-system entities; 2027 theme "Scaling up just transitions to achieving sustainable development, poverty eradication and the full implementation of the 2030 Agenda and Agenda 2063" (SDGs 4, 10, 12, 15, 17 under review, feeding the 2027 HLPF). Core pan-African sustainable-development/"just transitions" forum — squarely in scope. (ARFSD-12's own dates were "not published" when checked in the 2026-11-23 run; ARFSD-13 2027 dates are now firm and this edition has not been queued before.)
+
+**Candidates reviewed and dropped this run:** AMCEN-21 (21st Ordinary Session of the African Ministerial Conference on the Environment) — core pan-African environmental-governance meeting and clearly in scope, but **both the UNEP event page and the ECA mirror (akmh.uneca.org/node/3620) were unreachable** (client_error / ROBOTS_UNREACHABLE) and no firm public dates could be verified → **skipped per the verified-firm-date rule**; re-check next run. 5th Africa Regional Conference / Forum on Loss and Damage (PACJA / CISONECC, Lilongwe, Malawi) — directly climate-justice, but the PACJA page states only "March 25th to 27th" with **no year** and sits under a `/2026/03/` upload path with a Mar 2026 sidebar date → reads as a **past (Mar 2026)** event / no firm future date → dropped. ARBEC III — 3rd Aquatic Resources & Blue Economy Conference (KMFRI, Argyle Grand Hotel, Nairobi) — real and Kenyan but **past** (23–27 Nov 2026, "Conference Completed" banner). Carbon Markets Africa Summit (CMAS, Rwanda) — homepage shows only an unexplained "September 2027" heading with no day-range, venue city, or "next edition" wording → **not a firm date**, dropped. Nairobi Summer School on Climate Justice (NSSCJ) Cohort VI 2027 (PACJA, Addis Ababa) — a youth training programme with an open application call → belongs in the **Opportunities** queue, not Events. Sankalp Africa Summit 2027 (22–26 Feb, Nairobi) — impact-investing, previously dropped (not re-assessed as in-scope). Bonn Climate Change Conference 2027 / SB sessions — not African-hosted / not yet firm. 2027 SADC Sustainable Energy Week, Africa Energy Forum (aef) 2027, Invest in African Energy 2027 (Paris), Enlit Africa 2027, ARE Energy Access Investment Forum 2027 — energy-industry/investment business, out of core scope. GLF Africa 2027, Africa Food Systems Forum 2027, SEforALL Global Forum 2027, Mission 300 Africa Energy Summit (2027 edition), Africa Climate Week 2027, Adaptation Futures 2027, IUCN World Protected & Conserved Areas Congress 2027 (Panama — not African-focused) — no firm public 2027 dates published yet (skipped per verified-firm-date rule). Already-queued and **not re-inserted**: COP32 (Addis Ababa, Nov 2027), UNEA-8 (Nairobi, 6–10 Dec 2027), Africa Energy Indaba 2027, 2nd ESG & Climate Africa Summit, AEW 2027, ACSJ 2027, AGES 2027, BACE 2027, Solar Africa Kenya 2027, Lagos Climate Week 2027, SETAC Africa 13th 2027, Intersolar Africa 2027, What Works Climate Solutions Summit 2027, 2nd Africa Clean Cooking Summit, 5th African Symposium on Climate Change Adaptation, IMPAC6, 3rd Eastern Africa Agroecology Conference, UNESCO WCESD 2027.
+
+---
+
+## Drafts queued this run (1) — published=false, source=watch
+
+| # | Event | Date(s) | Location | Mode | Host | Status |
+|---|-------|---------|----------|------|------|--------|
+| 1 | Thirteenth Session of the Africa Regional Forum on Sustainable Development (ARFSD-13) | 27–29 Apr 2027 (pre-events 23–26 Apr) | UN Conference Centre, Addis Ababa, Ethiopia | Hybrid | UNECA, African Union Commission & AfDB | INSERTED 201 |
+
+**New this run (not previously logged):** the 1 item above.
+
+**Dedupe:** Checked against the 2026-11-30 (AEW 2027 / 11th World Water Forum), 2026-11-23 (ACSJ 2027), 2026-11-16 (Solar Africa Kenya 2027, Lagos Climate Week 2027, SETAC Africa 13th 2027), 2026-11-09 (UNESCO WCESD 2027, Intersolar Africa 2027, What Works Climate Solutions Summit 2027), 2026-10-26, 2026-10-19, and the 2026-10-09 / 09-29 / 09-22 / 09-19 runs — **none re-queued**. ARFSD-13 has not appeared in any prior run (ARFSD was previously only noted as "dates not published").
+
+Reproducible record: `scripts/queue-events-2026-12-08.sh`.
+
+*Approved events go live only when a human admin clicks Accept in the admin Events review tab. This log is a draft queue, not a publication.*
+
+---
+
+<!-- ================= PREVIOUS RUNS BELOW ================= -->
+
+# Events Watch — Admin Review Queue
+
 **Run date (TODAY): 2026-11-30**
 Coalition: MazingiraKenya · Prepared by: Events Watch (automated, device-bound)
 Scope: upcoming climate & environmental-justice events on or after 2026-11-30, relevant to Kenya/East Africa, pan-Africa, or globally significant to African climate justice.
