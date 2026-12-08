@@ -1,3 +1,81 @@
+# Resources Watch — Review Log — 2026-12-08 (weekly firing)
+
+The weekly Resources Watch ran on 2026-12-08 and queued **10 genuinely new** climate / environmental-justice knowledge resources, deduped against all distinct URLs logged in prior runs (through 2026-11-30). All 10 were queued as drafts (`published=false`, `source=watch`, `category=Resources`) into Supabase (project `uueemckdoozsuowcqkhl`) via a connected Chrome (same-origin POST to `/rest/v1/resources`, public anon key only) and each returned **HTTP 201**. The Mac device shell still cannot reach Supabase, and the cloud container egress proxy also 403s these hosts, so verification was done with WebFetch — each URL was fetched and confirmed to load (HTTP 200) with real, substantive content before queueing. Replay commands: `scripts/queue-resources-2026-12-08.sh`. Dropped this week: "Climate Justice in Action: Activism and Adaptation in Eastern Africa" (OAPEN, library.oapen.org/handle/20.500.12657/110824) — could not be verified fetchable (robots.txt unreachable to WebFetch). Theme this week: COP31 (Antalya) outcomes for Africa, 2026 Africa climate-finance landscape, Kenyan adaptation finance & locally led climate action (FLLoCA), and East-Africa drought/adaptation.
+
+## Verified new resources (10) — 2026-12-08
+
+### 1. Landscape of Climate Finance in Africa (Third Edition)
+- **Source:** Climate Policy Initiative (CPI), commissioned by FSD Africa (UK FCDO & Norad)
+- **Type:** Report, November 2026
+- **URL:** https://www.climatepolicyinitiative.org/wp-content/uploads/2026/11/Landscape-of-Climate-Finance-in-Africa-2026.pdf
+- **Why:** CPI's third-edition stocktake of climate finance flowing into Africa (2019–2024), comparing flows against needs (headline ~USD 74bn in 2023/24) — a core pan-African finance reference.
+- **Verified:** fetched — HTTP 200, application/pdf; cover "Landscape of Climate Finance in Africa", Third edition, November 2026.
+
+### 2. Africa's Priorities for COP31: Policy Brief
+- **Source:** Power Shift Africa
+- **Type:** Policy brief, 5 Nov 2026
+- **URL:** https://www.powershiftafrica.org/publications/africas-priorities-for-cop31-policy-brief
+- **Why:** African perspective on thematic priorities for COP31 (Antalya, Türkiye) to help negotiators and civil society build a justice-oriented strategy.
+- **Verified:** fetched — HTTP 200; title and "Published November 5, 2026" confirmed.
+
+### 3. A Just Transition for Adaptation: A Framework and Vision for Africa
+- **Source:** Power Shift Africa
+- **Type:** Report, 20 Oct 2026
+- **URL:** https://powershiftafrica.org/publication/a-just-transition-for-adaptation-a-framework-and-vision-for-africa/
+- **Why:** Frames adaptation as a matter of justice/power/equity; introduces a Just Transition for Adaptation framework (recognitional, procedural, distributive, restorative justice) and calls for predictable grant-based adaptation finance.
+- **Verified:** fetched — HTTP 200; publication page with PDF download, dated 20 Oct 2026.
+
+### 4. The COP31 Chronicle
+- **Source:** Power Shift Africa (published in Antalya)
+- **Type:** Special report / summit bulletin, Nov 2026
+- **URL:** https://powershiftafrica.org/wp-content/uploads/2026/11/The-COP31-Chronicle.pdf
+- **Why:** Multi-article African-perspective coverage of the COP31 talks in Antalya (adaptation finance, Global Goal on Adaptation, just transition, energy).
+- **Verified:** fetched — HTTP 200, application/pdf; headers dated November 2026, rights notice names "The COP31 Chronicle and Power Shift Africa".
+
+### 5. Is Kenya Financing Climate Adaptation at the Scale Its Commitments Demand?
+- **Source:** Institute of Public Finance (IPF), Kenya
+- **Type:** Analysis, 5 Jun 2026
+- **URL:** https://ipfglobal.or.ke/is-kenya-financing-climate-adaptation-at-the-scale-its-commitments-demand/
+- **Why:** Finds Kenya's budget does not finance adaptation at the scale its NDC requires — allocations across sectors (FY2018/19–FY2025/26) declining, volatile and externally reliant. Domestic climate-finance accountability resource.
+- **Verified:** fetched — HTTP 200, full article; published 5 Jun 2026.
+
+### 6. Kenya: Digital Climate Advisory Services — Investment Brief
+- **Source:** Global Center on Adaptation (GCA)
+- **Type:** Investment brief, 7 Sep 2026
+- **URL:** https://gca.org/reports/kenya-digital-climate-advisory-services-investment-brief/
+- **Why:** Part of GCA's "Climate Adaptation Investment Markets" series for African commercial banks — a finance/adaptation-markets resource for digital climate advisory services in Kenya.
+- **Verified:** fetched — HTTP 200, landing page with metadata and linked full PDF; dated 7 Sep 2026.
+
+### 7. Assessment of Community Engagement and Access to Climate Finance in Kenya under the FLLoCA Programme
+- **Source:** Natural Justice
+- **Type:** Study report, 2025
+- **URL:** https://naturaljustice.org/wp-content/uploads/2026/09/FLLOCA-Full-Report.pdf
+- **Why:** Assesses how Kenya's FLLoCA (Financing Locally Led Climate Action) programme supports community engagement and access to climate finance across five counties (Isiolo, Nyandarua, Kilifi, Makueni, Kisumu) — a locally-led-adaptation governance resource.
+- **Verified:** fetched — HTTP 200, application/pdf; cover title confirmed, running headers "Natural Justice | FLLOCA Study Report 2025".
+
+### 8. Climate Watch Advisory: The Evolving Dry Conditions in Eastern Africa — February 2026 Update
+- **Source:** ICPAC (IGAD Climate Prediction and Applications Centre), WMO Regional Climate Centre
+- **Type:** Advisory, 16 Feb 2026
+- **URL:** https://www.icpac.net/publications/climate-watch-advisory-the-evolving-dry-conditions-in-eastern-africa-february-2026-update/
+- **Why:** Tracks persistent drought hotspots across Eastern Africa (eastern Kenya, Somalia, central Uganda, southern Ethiopia, parts of Tanzania) from Nov–Jan rainfall deficits — East-Africa DRR/early-warning resource.
+- **Verified:** fetched — HTTP 200; page dated 16 Feb 2026, "© ICPAC 2026", with downloadable PDF.
+
+### 9. Enabling Adaptation: Harnessing Participatory Approaches for Locally Led Climate Adaptation in Northern Kenya
+- **Source:** Mercy Corps / SPARC programme (UK FCDO)
+- **Type:** Report, Oct 2025
+- **URL:** https://www.prosperglobal.org/sites/default/files/2025-10/enabling-adaptation-climate-governance-kenya.pdf
+- **Why:** Participatory research (focus groups in Isiolo, Marsabit, Samburu) on locally led drought adaptation, barriers and enablers in Northern Kenya — a locally-led-adaptation practice resource.
+- **Verified:** fetched — HTTP 200, application/pdf; cover "ENABLING ADAPTATION", October 2025, citation Mercy Corps & SPARC.
+
+### 10. Africa Climate & Sustainable Development Outlook 2026
+- **Source:** African Centre for a Green Economy (AfriCGE)
+- **Type:** Outlook, 19 Jan 2026
+- **URL:** https://africancentre.org/africa-climate-sustainable-development-outlook-2026/
+- **Why:** Pan-African outlook arguing climate work has moved from agenda-setting to delivery; covers adaptation finance & loss and damage, climate-finance reform, energy-transition skills, nature/food systems and inclusive governance (drawing on COP30, ACS 2025, Mission 300).
+- **Verified:** fetched — HTTP 200, full article; published 19 Jan 2026.
+
+---
+
 # Resources Watch — Review Log — 2026-11-30 (weekly firing)
 
 The weekly Resources Watch ran on 2026-11-30 and queued **8 genuinely new** climate / environmental-justice knowledge resources, deduped against all distinct drafts logged in prior runs (78 distinct URLs through 2026-11-23). All 8 were queued as drafts (`published=false`, `source=watch`, `category=Resources`) into Supabase (project `uueemckdoozsuowcqkhl`) via a connected Chrome (same-origin POST to `/rest/v1/resources`, public anon key only) and each returned **HTTP 201**. The Mac device shell still cannot reach Supabase, and the cloud container egress proxy also 403s these hosts, so verification was done with WebFetch. Replay commands: `scripts/queue-resources-2026-11-30.sh`. Each URL was fetched and confirmed to load with real, substantive content before queueing. Dropped this week: CISL 'Beyond the Illusion of Innovative Climate Finance' (URL 302-redirects to a generic group page), ICPAC State of Climate 2025 (already logged), PICAN COP30 Analysis (Pacific-focused, off the Kenya/E-Africa/pan-African mandate), and Climate Strategies 'Unlocking a Just Transition in Kenya' (same brief/subtitle/authors as the EfD item already logged). Theme this week: post-COP30 (Belem) outcomes for Africa, current Kenyan policy/finance, and East-Africa adaptation & climate-mobility.
