@@ -167,6 +167,7 @@ button{font-family:inherit;cursor:pointer}
 .qcard .qwho{flex:1;min-width:0}
 .qcard .qnm{font-weight:900;font-size:.92rem}
 .qcard .qmeta{font-size:.72rem;color:var(--muted);font-weight:700}
+.nd-ctx{margin:0 0 8px;font-size:.76rem;line-height:1.45;color:var(--muted);font-weight:400}
 .qcard .qbody{padding:0 15px 10px;font-size:.94rem}
 .qcard .qmedia-live{margin:0 15px 10px;display:grid;gap:8px}
 .qcard .qmedia-live:empty{display:none}
@@ -723,6 +724,16 @@ function loadNarrative(){
     data.forEach(function(row){ host.appendChild(ndCard(row,wantPub)); });
   });
 }
+/* Split a scanner "name" (often a long sentence) into a short source label + a context line */
+function ndSplit(row){
+  var n=String(row.name||"").trim(), h=String(row.handle||"").trim();
+  if(!n) return {who:h||"Circulating on X",ctx:""};
+  if(n.length<=48) return {who:n,ctx:""};
+  var k=n.indexOf(" \u2014 "), head=k>0?n.slice(0,k):n, rest=k>0?n.slice(k+3):"";
+  var who=head.replace(/\s*\([^)]*\)/g,"").trim(), par=(head.match(/\(([^)]*)\)/)||[])[1];
+  if(who.length>48){ return {who:"Circulating online",ctx:n}; }
+  return {who:who,ctx:(par?par+" \u00B7 ":"")+rest};
+}
 function ndI18nHtml(row){
   var I=row.i18n;
   if(!I||!I.body) return '<p style="font-size:.74rem;color:var(--gold);margin:8px 0 0">SW / Sheng: not translated yet — the translator fills it in on its next run (or add your own via Edit).</p>';
@@ -734,9 +745,10 @@ function ndCard(row,isPub){
   function mkbtn(t,cls){ var b=document.createElement("button"); b.type="button"; b.className="btn "+(cls||""); b.textContent=t; return b; }
   function fld(label,node){ var l=document.createElement("label"); l.style.cssText="display:block;font-size:.7rem;color:var(--muted);margin:6px 0 0"; l.textContent=label; node.style.cssText="width:100%;margin-top:2px;background:var(--inset,#0a1712);border:1px solid var(--line-2);color:var(--text);border-radius:8px;padding:8px;font-family:inherit"; l.appendChild(node); return l; }
   function viewMode(){
-    var src=esc(row.name||row.handle||"Circulating on X");
+    var W=ndSplit(row), src=esc(W.who);
     var meta=[(row.name&&row.handle)?esc(row.handle):"", row.posted_at?esc(row.posted_at):"", row.eng?esc(row.eng):""].filter(Boolean).join(" · ");
     wrap.innerHTML='<div class="qtop" style="padding:0 0 8px"><span class="qwho"><span class="qnm">'+src+'</span>'+(meta?'<span class="qmeta">'+meta+'</span>':"")+'</span>'+(row.verdict?'<span class="type-tag">'+esc(row.verdict)+'</span>':"")+'</div>'+
+      (W.ctx?'<p class="nd-ctx">'+esc(W.ctx)+'</p>':'')+
       '<div class="nd-quote" style="margin:0 0 8px">"'+esc(row.body||"")+'"</div>'+
       '<p class="ndr-meta" style="font-size:.86rem;margin:0"><b>Rebuttal:</b> '+esc(row.rebuttal||"(none yet)")+'</p>'+
       ndI18nHtml(row)+
@@ -2077,9 +2089,10 @@ function uplLoadDrafts(){
     if(r.error){ host.innerHTML='<p class="muted" style="font-size:.82rem;color:#E5625A">Can\'t load drafts: '+esc(r.error.message)+'</p>'; return; }
     var d=r.data||[];
     if(!d.length){ host.innerHTML='<p class="muted" style="font-size:.82rem">No drafts waiting.</p>'; return; }
-    host.innerHTML=d.map(function(i){
+    host.innerHTML=d.map(function(i){ var W=ndSplit(i);
       return '<div class="panel" style="margin:0 0 10px;background:#0a1712">'+
-        '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b style="font-size:.85rem">'+esc(i.name||i.handle||"Circulating on X")+' <span class="muted" style="font-weight:600">'+esc(i.handle||"")+(i.posted_at?" · "+esc(i.posted_at):"")+'</span></b><span class="muted" style="font-size:.72rem">'+esc(i.verdict||"")+'</span></div>'+
+        '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b style="font-size:.85rem">'+esc(W.who)+' <span class="muted" style="font-weight:600">'+esc((i.name&&i.handle)?i.handle:"")+(i.posted_at?" · "+esc(i.posted_at):"")+'</span></b><span class="muted" style="font-size:.72rem">'+esc(i.verdict||"")+'</span></div>'+
+        (W.ctx?'<p class="nd-ctx" style="margin:6px 0 0">'+esc(W.ctx)+'</p>':'')+
         '<p style="font-size:.85rem;margin:8px 0">"'+esc(i.body||"")+'"</p>'+
         '<p class="muted" style="font-size:.8rem;margin:0 0 8px"><b>Rebuttal:</b> '+esc(i.rebuttal||"")+'</p>'+
         '<div><button class="btn approve" data-draft-pub="'+i.id+'">Publish</button> <button class="btn reject" data-draft-del="'+i.id+'">Discard</button>'+(i.tweet_url?' <a class="btn ghost" href="'+esc(i.tweet_url)+'" target="_blank" rel="noopener noreferrer">View post</a>':'')+'</div>'+
