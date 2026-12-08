@@ -15,6 +15,65 @@ Classification key: `vf` = false / bad-faith (red) · `vm` = misleading (amber) 
 
 ---
 
+## 2026-12-08 — 3 new drafts queued
+
+Queue script: `scripts/queue-disinfo-2026-12-08.sh`. All three written to Supabase as drafts via the
+connected Chrome (same-origin POST /rest/v1/disinfo_items, 201) — the Mac device-bridge shell could not
+reach supabase.co directly this run, so Chrome was the writer. Status: **awaiting admin review**.
+Deduped against the currently-published `disinfo_items` (64 rows read via anon GET — none of the three
+source URLs present) and the full prior log (2026-09-19 → 2026-11-30, ~41 narratives). This run spread
+across three distinct, so-far-unfiled mechanisms: a timely Kenya-specific forestry-industry minimisation
+tied to the live Aberdare logging court case, and two denialist talking points from PesaCheck's climate
+desk (a "gas physics disproves CO₂ warming" pseudo-science claim and a doctored renewables-share graph).
+
+1. **Minimisation / misleading framing (`vm`) — "The Aberdare/Ngong/Imenti logging isn't deforestation — it's a scientific harvest of mature plantations; 94% of gazetted forest is indigenous and never cut"**
+   - Narrative (Kenyan forestry-industry messaging, Oct–Nov 2026): Forest Society of Kenya president
+     Charity Munyasya (KBC, 3 Nov 2026) and Central Highlands sawmillers (Capital FM, Oct 2026) say the
+     viral footage of trucks hauling logs from the Aberdares, Ngong and Imenti shows only planned
+     "scientific" harvesting of mature exotic plantations (cypress, pine, eucalyptus) that would otherwise
+     rot; "94% of gazetted forest is indigenous and never cut, only 6% is plantation," so the public
+     outcry is misinformed and there is no destruction.
+   - Fuller picture: plantation forestry does rotate mature exotic stands, so part of this is true — but
+     it is used to dismiss verifiable concerns. Kenya's courts issued and then extended orders HALTING
+     logging in Aberdare Forest and the DCP threatened court action; courts don't stop routine, compliant
+     harvesting. "94% indigenous is never cut" sidesteps the real complaints: KFS itself has responded to
+     illegal felling in indigenous/public forest (Ngong Hills; Iveti/Muumandu, Machakos), and EACC/KFS
+     records show forest land HAS been irregularly allocated. Oct 2026 footage was geolocated to real
+     water-tower forest (Keraita, the Aberdares). Felling catchment forest in the rainy season with no
+     site-level transparency on log origin or compliance is what independent verification should settle,
+     not blanket reassurance. Tree cover (~12.13%) ≠ forest cover (~8.83%, below target); seedlings ≠
+     restored forest. (Distinct from the 2026-10 "viral forest-destruction videos are misleading / no
+     public forest lost" item: this is the specific industry/professional-body "harvesting ≠ deforestation,
+     you're misinformed" framing tied to the Nov 2026 court case.)
+   - Source: Kenyans.co.ke (3 Nov 2026) — https://www.kenyans.co.ke/news/129087-forestry-society-boss-explains-tree-harvesting-amid-public-outcry
+
+2. **Pseudo-scientific denial (`vf`) — "The physics of gases (Boyle's/Charles' Law, gravity) proves CO₂ can't cause global warming"**
+   - Narrative (Facebook/social media, 2026; a widely shared blog post): basic gas laws and gravity prove
+     the greenhouse effect is impossible, so human CO₂ emissions can't be warming the planet.
+   - Fuller picture: the gas laws describe volume/pressure/temperature relationships — they say nothing
+     about infrared absorption, which is the actual greenhouse mechanism. CO₂'s heat-trapping was explained
+     by Svante Arrhenius >130 years ago and comes from its molecular structure: it vibrates in more ways
+     than N₂/O₂ and so absorbs and re-emits outgoing infrared heat. The effect is demonstrable with bench
+     experiments and detailed in modern quantum-physics work; the IPCC, nearly all research and every
+     science academy agree humans caused the warming. Invoking unrelated gas laws to "disprove" a radiation
+     phenomenon is a category error.
+   - Source: PesaCheck (23 Mar 2026) — https://pesacheck.org/false-gas-physics-does-not-prove-carbon-dioxide-cant-cause-global-warming/
+
+3. **Manipulated data / fabricated chart (`vf`) — "A graph (Lomborg 2020 / IEA / 'Biden's EIA' 2023) shows renewables are a tiny, stalling ~15% of global energy — the transition has failed"**
+   - Narrative (X, recirculating 2026): a viral chart with authoritative-looking source labels shows
+     renewable energy as a small, barely-growing share, "proving" renewables can't power the world.
+   - Fuller picture: the chart is essentially the same one climate-contrarian Bjørn Lomborg posted in 2013;
+     the IEA/EIA reports it cites contain no such figure. Its history is wrong (by 1900 world energy was
+     ~half coal, half wood) and it understates renewables by about half — renewables are ~30% of current
+     global energy demand (Our World in Data; IRENA), not ~15%, and have grown fast since 2000. Kenya draws
+     almost all its electricity from renewables (geothermal, hydro, wind, solar). A doctored chart recycled
+     from a known denier and mislabelled with agency names is manipulated data, not evidence of a stalled
+     transition. (Distinct from the earlier "temperature graph shows no warming" item: different fabricated
+     chart, energy-transition denial rather than temperature-record denial.)
+   - Source: PesaCheck (29 Mar 2025) — https://pesacheck.org/false-this-renewable-energy-graph-is-not-accurate/
+
+---
+
 ## 2026-11-30 — 4 new drafts queued
 
 Queue script: `scripts/queue-disinfo-2026-11-30.sh`. All four written to Supabase as drafts via the
