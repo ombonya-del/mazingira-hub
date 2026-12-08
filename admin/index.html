@@ -168,6 +168,10 @@ button{font-family:inherit;cursor:pointer}
 .qcard .qnm{font-weight:900;font-size:.92rem}
 .qcard .qmeta{font-size:.72rem;color:var(--muted);font-weight:700}
 .nd-ctx{margin:0 0 8px;font-size:.76rem;line-height:1.45;color:var(--muted);font-weight:400}
+.qcard .ndtop{flex-direction:column;align-items:flex-start;gap:6px}
+.qcard .ndtop .type-tag{order:-1;max-width:100%;white-space:normal;line-height:1.3}
+.qcard .ndtop .qwho{display:flex;flex-direction:column;gap:1px;width:100%}
+.qcard .ndtop .qnm{line-height:1.3}
 .qcard .qbody{padding:0 15px 10px;font-size:.94rem}
 .qcard .qmedia-live{margin:0 15px 10px;display:grid;gap:8px}
 .qcard .qmedia-live:empty{display:none}
@@ -728,10 +732,10 @@ function loadNarrative(){
 function ndSplit(row){
   var n=String(row.name||"").trim(), h=String(row.handle||"").trim();
   if(!n) return {who:h||"Circulating on X",ctx:""};
-  if(n.length<=48) return {who:n,ctx:""};
+  if(n.length<=60) return {who:n,ctx:""};
   var k=n.indexOf(" \u2014 "), head=k>0?n.slice(0,k):n, rest=k>0?n.slice(k+3):"";
   var who=head.replace(/\s*\([^)]*\)/g,"").trim(), par=(head.match(/\(([^)]*)\)/)||[])[1];
-  if(who.length>48){ return {who:"Circulating online",ctx:n}; }
+  if(who.length>60){ return {who:"Circulating online",ctx:n}; }
   return {who:who,ctx:(par?par+" \u00B7 ":"")+rest};
 }
 function ndI18nHtml(row){
@@ -747,7 +751,7 @@ function ndCard(row,isPub){
   function viewMode(){
     var W=ndSplit(row), src=esc(W.who);
     var meta=[(row.name&&row.handle)?esc(row.handle):"", row.posted_at?esc(row.posted_at):"", row.eng?esc(row.eng):""].filter(Boolean).join(" · ");
-    wrap.innerHTML='<div class="qtop" style="padding:0 0 8px"><span class="qwho"><span class="qnm">'+src+'</span>'+(meta?'<span class="qmeta">'+meta+'</span>':"")+'</span>'+(row.verdict?'<span class="type-tag">'+esc(row.verdict)+'</span>':"")+'</div>'+
+    wrap.innerHTML='<div class="qtop ndtop" style="padding:0 0 8px"><span class="qwho"><span class="qnm">'+src+'</span>'+(meta?'<span class="qmeta">'+meta+'</span>':"")+'</span>'+(row.verdict?'<span class="type-tag">'+esc(row.verdict)+'</span>':"")+'</div>'+
       (W.ctx?'<p class="nd-ctx">'+esc(W.ctx)+'</p>':'')+
       '<div class="nd-quote" style="margin:0 0 8px">"'+esc(row.body||"")+'"</div>'+
       '<p class="ndr-meta" style="font-size:.86rem;margin:0"><b>Rebuttal:</b> '+esc(row.rebuttal||"(none yet)")+'</p>'+
