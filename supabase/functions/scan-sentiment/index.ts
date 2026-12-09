@@ -17,7 +17,7 @@
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { askJson, LlmStats } from "../_shared/llm.ts";
-import { fetchAll, TIME_BUDGET_MS, type Feed } from "../_shared/rss.ts";
+import { fetchAll, bingNews, TIME_BUDGET_MS, type Feed } from "../_shared/rss.ts";
 
 const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const CRON_SECRET = Deno.env.get("CRON_SECRET") ?? "";
@@ -65,7 +65,22 @@ Deno.serve(async (req) => {
   try {
     const feeds: (Feed & { type: string; source: string })[] = FEEDS.map((f) => ({ ...f, label: f.source }));
     // fetch each feed separately (parallel) so we know which source each item came from
-    const per = await Promise.all(feeds.map(async (f) => ({ f, r: await fetchAll([f]) })));
+    // Google News throttles cloud IPs (503s on all its feeds at once), so: space the Google
+    // requests out a little, and if a Google feed still fails, re-run the same query on Bing News.
+    let g = 0;
+    const per = await Promise.all(feeds.map(async (f) => {
+      const isG = f.url.includes("news.google.com");
+      if (isG) await new Promise((ok) => setTimeout(ok, (g++) * 700));
+      let r = await fetchAll([f]);
+      const st = String(Object.values(r.debug)[0] || "");
+      if (isG && !r.all.length && !st.startsWith("200")) {
+        const q = new URL(f.url).searchParams.get("q") || "";
+        const b = await fetchAll([{ ...bingNews(q, f.source + " via Bing") }]);
+        const bst = String(Object.values(b.debug)[0] || "");
+        r = { all: b.all, debug: { [f.source]: st.split("/")[0] + "→bing " + bst } };
+      }
+      return { f, r };
+    }));
     const debug: Record<string, string> = {};
     const seen = new Set<string>();
     const cand: { source: string; type: string; title: string; url: string; published_at: string; snippet: string | null }[] = [];

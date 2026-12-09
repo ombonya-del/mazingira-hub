@@ -10,8 +10,9 @@ name: MazingiraKenya Media Radar
 
 on:
   schedule:
-    # 06:00, 09:00, 12:00, 15:00, 18:00 EAT (UTC+3), Monday–Friday
-    - cron: '0 3,6,9,12,15 * * 1-5'
+    # ~06:20, 09:20, 12:20, 15:20, 18:20 EAT (UTC+3), Monday–Friday.
+    # Off the top of the hour on purpose: GitHub delays or drops many :00 scheduled runs under load.
+    - cron: '17 3,6,9,12,15 * * 1-5'
   workflow_dispatch:   # allow a manual run anytime from the Actions tab
 
 env:
@@ -42,6 +43,8 @@ jobs:
           echo "$BODY" | grep -q '"timed_out":true' && echo "::warning title=scan-sentiment: ran out of time::some new headlines wait for the next run"
           DEAD=$(echo "$BODY" | grep -o '"[^"]*":"\(4[0-9][0-9]\|5[0-9][0-9]\|err[^"]*\)/0"' | tr '\n' ' ')
           [ -n "$DEAD" ] && echo "::warning title=scan-sentiment: dead feeds::$DEAD"
+          BING=$(echo "$BODY" | grep -o '"[^"]*":"[0-9a-z:]*→bing [^"]*/0"' | tr '\n' ' ')
+          [ -n "$BING" ] && echo "::warning title=scan-sentiment: Google AND Bing both empty::$BING"
           true
       - name: Kiswahili / Sheng gists for the new headlines
         env:
