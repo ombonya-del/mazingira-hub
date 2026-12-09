@@ -26,7 +26,7 @@ const PER_FEED = 20, BATCH = 25;
 // curated source list — extend freely
 const FEEDS = [
   { url: "https://news.google.com/rss/search?q=(Kenya+OR+%22East+Africa%22)+(climate+OR+environment+OR+conservation+OR+coal+OR+drought+OR+%22land+rights%22)&hl=en&gl=KE&ceid=KE:en", type: "news", source: "Google News (Kenya climate)" },
-  { url: "https://www.standardmedia.co.ke/rss/headlines.php",  type: "news", source: "The Standard" },
+  { url: "https://news.google.com/rss/search?q=site:standardmedia.co.ke+(climate+OR+environment+OR+coal+OR+refinery+OR+nuclear+OR+drought+OR+conservation+OR+%22land+rights%22+OR+Lamu+OR+Turkana+OR+geothermal+OR+pollution)&hl=en&gl=KE&ceid=KE:en", type: "news", source: "The Standard" },
   { url: "https://news.mongabay.com/feed/",                    type: "news", source: "Mongabay" },
   { url: "https://www.climatechangenews.com/feed/",            type: "news", source: "Climate Home News" },
   { url: "https://news.google.com/rss/search?q=(Siaya+OR+Kenya)+(nuclear+OR+NuPEA+OR+%22nuclear+power%22+OR+%22nuclear+plant%22)&hl=en&gl=KE&ceid=KE:en", type: "news", source: "Google News (Kenya nuclear)" },
