@@ -615,3 +615,165 @@ CoalHub folder held 48 posts this run. Deduped against the 214 live `pulse_items
   3×/day runs since Nov 20 — all deduped against existing `pulse_items`.
 - No disinfo flagged this run.
 - resources (Media briefs) SELECT returns 0 to anon (drafts not readable); no new media briefs this run.
+
+---
+
+## Run 2026-11-23 (3×/day CoalHub sweep, ~14:12 EAT slot) — 9 Community Pulse items published LIVE
+
+CoalHub folder held 38 posts this run. Deduped against the 215 live `pulse_items` rows — 26 were
+already stored, leaving 12 new on-theme bookmarks. Of those, 9 were queued to `pulse_items`
+(published=true → live on the hub dashboard) and 3 (international outlet COP31 coverage) went to
+`resources` as Media-brief drafts (see RESOURCES-REVIEW.md). All POSTs HTTP 2xx. pulse_items 215 → 224.
+The run was dominated by the real COP31 (Antalya, Türkiye) deadlock over a fossil-fuel phase-out,
+which ended without a final agreement; talks may be suspended to the 2027 Ethiopia summit.
+
+1. Nyakundi Report @NyakundiReport · 2026-11-23 · *Minerals · Mrima Hill, Kwale* (tc: minerals)
+   Kwale residents object to a ~KSh8tn rare-earth & niobium mining project said to affect five
+   villages and eight sacred shrines.  https://x.com/NyakundiReport/status/2124714798948446213
+2. Kenny Mmari Snr. @KennedyMmari · 2026-11-22 · *Fossil fuels · Alternatives?* (tc: energy)
+   Community discussion prompt on alternatives to fossil fuels.  https://x.com/KennedyMmari/status/2124627405751107695
+3. António Guterres @antonioguterres · 2026-11-22 · *COP31 · Keep up climate action* (tc: —)
+   UN SG's post-COP31 message to civil society / frontline communities.  https://x.com/antonioguterres/status/2124601497539281246
+4. Fossil Fuel Treaty @fossiltreaty · 2026-11-22 · *COP31 · Fossil fuel phase-out stalls* (tc: oil)
+   COP31 ended with no agreement on the transition away from fossil fuels.  https://x.com/fossiltreaty/status/2124530537046089840
+5. The Elders @TheElders · 2026-11-22 · *COP31 · Fell short (M. Robinson)* (tc: —)
+   Mary Robinson responds to COP31's failure to reach agreement.  https://x.com/TheElders/status/2124501502391910642
+6. Mr. Climate @OlumideIDOWU · 2026-11-22 · *COP31 · North–South divide* (tc: —)
+   Breaks down the developing-vs-developed country split over the draft text.  https://x.com/OlumideIDOWU/status/2124494189635227993
+7. Democracy Now! @democracynow · 2026-11-20 · *COP31 · Kenyan youth voice* (tc: —)
+   Amplifies 8-year-old Kenyan activist Marren Akeyo's message to world leaders.  https://x.com/democracynow/status/2123780078060425506
+8. Mike Hudema @MikeHudema · 2026-11-22 · *COP31 · Collapsed, no deal* (tc: oil)
+   Activist reaction: summit collapsed over refusal to name "fossil fuels".  https://x.com/MikeHudema/status/2124548224690143600
+9. GreenFaith Africa @GreenFaith_Afr · 2026-11-22 · *COP31 · Frontline communities* (tc: —)
+   Demands polluters pay, accessible finance and a just fossil-fuel phase-out.  https://x.com/GreenFaith_Afr/status/2124482327795388914
+
+### Notes
+- Media briefs (3 drafts): @CNN, @euronews, @SkyNews — COP31 collapse coverage (see RESOURCES-REVIEW.md).
+- No clear disinfo this run. The @NyakundiReport "~KSh8 trillion" Mrima Hill valuation is an
+  unverified reported figure (plausibly inflated) but is framed as reporting a community grievance,
+  not flagged as disinfo. The COP31 reactions track the real, verified Antalya deadlock.
+
+---
+
+## Run 2026-11-23 (3×/day CoalHub sweep, ~20:12 EAT slot) — 2 Community Pulse items published LIVE
+
+CoalHub folder held 46 bookmarked posts this run. Deduped against the live `pulse_items` rows
+(212 distinct tweet IDs) — 41 were already stored, leaving 5 not-yet-in-pulse bookmarks. Of those,
+3 (@CNN, @euronews, @SkyNews COP31 coverage) were already queued to `resources` as Media-brief
+drafts in the earlier 14:12 EAT run today (see RESOURCES-REVIEW.md) and were NOT re-posted. The
+remaining 2 were on-theme community posts and were POSTed to `pulse_items` (published=true → live
+on the hub dashboard) via connected Chrome. Both POSTs HTTP 201. pulse_items 224 → 226.
+
+1. Mwanahamisi Singano @MSalimu · 2026-11-22 · *COP31 · Fossil fuels* (tc: oil)
+   "The deadlock over phasing out fossil fuels cannot be separated from the scarcity politics created
+   by decades of broken promises from developed countries to meet their legal obligations to mitigate
+   climate change and finance adaptation, loss and damage and a just transition #COP31"
+   https://x.com/MSalimu/status/2124545872537010368
+2. GreenFaith Africa @GreenFaith_Afr · 2026-11-12 · *COP31 · Climate justice* (tc: —)
+   "At #COP31 we are amplifying grassroots voices & demanding climate action that delivers justice to
+   frontline communities. We call for accessible climate finance, affordable renewable energy, a just
+   transition and accountability for communities."
+   https://x.com/GreenFaith_Afr/status/2120769473409913052
+
+### Notes
+- No new Media briefs this run (the 3 international-outlet COP31 items were already queued earlier today).
+- No clear disinfo flagged this run. Both items are legitimate climate-justice commentary tracking the
+  real, verified COP31 (Antalya) fossil-fuel phase-out deadlock.
+
+
+---
+
+## Run 2026-11-27 (3×/day CoalHub sweep, ~09:12 EAT slot) — 1 Community Pulse item published LIVE
+
+CoalHub folder held 246 bookmarked posts this run. Deduped against the live `pulse_items` rows plus
+all previously-logged URLs (240 distinct seen IDs) — only 8 bookmarks were not already stored. Of
+those, 4 were off-theme and skipped (a Kenya Power outage gripe @Teresa_Wk, a Nairobi CBD-crime rant
+@ivymuthe, and two political jabs @Eddie_Mugoh), 1 was a new on-theme community post POSTed to
+`pulse_items` (published=true → LIVE on the hub dashboard), and 3 were media/institutional items queued
+to `resources` as Media-brief drafts (see RESOURCES-REVIEW.md). POST HTTP 201. pulse_items 246 → 247.
+
+1. Moina Spooner @Samooner · 2026-11-26 · *Green space · Nairobi* (tc: land)
+   "Another mega high-rise coming up in one of Nairobi’s endangered green areas, and in a place that’s
+   important for wildlife movement"
+   https://x.com/Samooner/status/2125937036813029492
+
+### Notes
+- Media briefs (3 drafts): @katibainstitute (Lamu decade-long curfew & its toll on fishing/livelihoods),
+  @NationAfrica (chaos at Sh1tn Siaya nuclear-plant public meeting), @NationAfrica (invasive birds at
+  Nairobi's Burma Market). See RESOURCES-REVIEW.md.
+- No clear disinfo flagged this run.
+
+
+---
+
+## Run 2026-11-30 (3×/day CoalHub sweep, ~14:12 EAT slot) — nothing new
+
+CoalHub folder opened via x.com/i/bookmarks → Bookmarks dropdown → CoalHub (folder id
+2055898939723825460). Logged in as @vombonya. NOTE: X's new merged **History / Bookmarks /
+Likes** view now surfaces only a limited window of the folder — 48 posts rendered and the list
+reached its end (no spinner, no "load more") rather than the ~246 seen in earlier runs. New
+bookmarks sort to the top of the folder, and the full top block was captured, so no genuinely new
+item is being missed — only older, already-processed posts are below the visible window.
+
+Deduped the 48 visible posts against the live `pulse_items` rows (247 rows / 234 distinct tweet
+IDs, fetched from a Supabase-origin tab) and the local review logs. Result: **47 of 48 already
+stored** in pulse_items; the 1 remaining (@Teresa_Wk, "Kenya Power … round 2 ya stima kupotea",
+30 Jul) is the off-theme Kenya Power outage gripe already skipped in a prior run — left skipped.
+
+- New Community Pulse items published: **0**
+- New Media-brief drafts queued: **0** (resources table returned 0 published; no new media items in view)
+- Bonus disinfo flagged: **none**
+
+Nothing POSTed this run. Next scheduled run picks up any newly-bookmarked items.
+
+## Run 2026-12-03 (3×/day CoalHub sweep, ~20:12 EAT slot; fired 20:20 EAT) — nothing new
+
+CoalHub folder opened via x.com/i/bookmarks → Bookmarks dropdown → CoalHub (folder id
+2055898939723825460). Logged in as @vombonya, via connected Chrome (Browser 1). Scrolled the
+merged History/Bookmarks view to its end: **52 posts** rendered and captured.
+
+Deduped the 52 against the live `pulse_items` rows (254 rows, tweet IDs fetched from a
+Supabase-origin tab) and the local review logs. Result: **50 of 52 already stored** in
+pulse_items. The 2 remaining are both @Eddie_Mugoh "Joho … looking for gold for Kasongo /
+Economy is very bad" (ids 2084189513530904994 and 2084188982724952531 — the second is the
+plain-text duplicate of the first, a quoted video) — already logged as **off-theme politics**
+in a prior run (see line ~546) and left skipped.
+
+- New Community Pulse items published: **0**
+- New Media-brief drafts queued: **0** (resources table returns 0 to anon — drafts not readable; no new media items in the CoalHub view regardless)
+- Bonus disinfo flagged: **none**
+
+Nothing POSTed this run. Next scheduled run picks up any newly-bookmarked items.
+
+## Run 2026-12-11 (3×/day CoalHub sweep, ~20:12 EAT slot; fired ~21:22 EAT) — 1 new Community Pulse item
+
+CoalHub folder opened via the direct folder URL `x.com/i/history/bookmarks/2055898939723825460`
+(worked this run; the x.com/i/bookmarks → Bookmarks dropdown → CoalHub path is still the fallback).
+Logged in as **@vombonya** (switched to it from @UkweliSRHR in the shared Chrome, Browser 1 — @vombonya
+was an available account in the switcher, no sign-in needed). Scrolled the merged History/Bookmarks
+view fully: **252 posts captured** — the view now loads the whole folder again, not the ~48–52-post
+window seen in late-Nov runs.
+
+Deduped the 252 against the live `pulse_items` rows (261 rows / 247 distinct tweet IDs, fetched from a
+Supabase-origin tab; x.com tabs can't reach Supabase under CSP, so scraped data was carried across via
+the URL fragment) plus the local review logs. **9 were not in pulse_items**; of those:
+
+- **1 new on-theme community post → POSTed to `pulse_items` (published=true → LIVE on the hub dashboard).**
+  HTTP 201, row id 266. pulse_items 261 → 262.
+  1. Dr. Eng. John Mativo @MativoMJohn · 11 Dec 2026 · *Nairobi · Water* (tc: "")
+     "Nairobi needs an emergency water-security plan for the next 12 months…" — a 7-point reservoir-protection
+     / loss-reduction / emergency-borehole / demand-management plan for Nairobi's water crisis.
+     https://x.com/MativoMJohn/status/2131357781177331966
+- **4 media/institutional items already queued as Media-brief drafts in prior runs** (drafts are invisible
+  to the anon key, but their tweet URLs are logged in RESOURCES-REVIEW.md, lines ~764–799) — **not re-queued**:
+  @AJEnglish Lake Naivasha / stalled Microsoft-G42 data centre (2091733251283116179); @AfricaClimComms GoK
+  Kenya Guide for Strategic Engagement in Carbon Markets 2026 (2084141013564641711); @katibainstitute Kenya
+  forest-law battle / People Daily #MediaReview (2080201266194727036); @katibainstitute a decade of Lamu
+  curfew and its toll on fishing/livelihoods (2080221564071825530).
+- **4 off-theme, already logged skipped in earlier runs** — left skipped: @ivymuthe Nairobi CBD crime /
+  internal-security critique (2091001223524532374); @Eddie_Mugoh "Joho…gold for Kasongo / economy is bad"
+  politics ×2 (2084189513530904994, 2084188982724952531); @Teresa_Wk Kenya Power outage gripe (2082774234573484286).
+
+- New Community Pulse items published: **1**
+- New Media-brief drafts queued: **0** (every media item in view this run was already queued)
+- Bonus disinfo flagged: **none**
