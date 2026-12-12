@@ -33,6 +33,8 @@ const TARGETED = [
   'Siaya OR NuPEA nuclear plant Kenya',
   'Turkana OR Lokichar oil (Gulf Energy OR compensation OR court OR petition)',
   'Kipevu OR KPRL Gulf Energy crude storage',
+  'Magadi (oil OR gas OR lithium OR "Block 14T" OR Tata)',
+  '(Wajir OR Mandera OR Isiolo OR "Anza basin") (oil OR gas) exploration',
   'Kenya "carbon credits" OR "carbon market" communities',
   'Africa (climate OR "fossil fuel" OR gas) (disinformation OR misleading OR greenwashing)',
 ];
@@ -45,7 +47,7 @@ const FEEDS: Feed[] = [
   { url: "https://www.climatechangenews.com/feed/", label: "Climate Home News" },
 ];
 
-const KW = /(climate|carbon|coal|oil|gas|fossil|refinery|geotherm|nuclear|uranium|drought|flood|conservanc|land|Lamu|Turkana|Siaya|environment|Dangote|greenwash|emission|deforest|mining|pipeline|EACOP|Lokichar|Kipevu|Tullow|Gulf Energy)/i;
+const KW = /(climate|carbon|coal|oil|gas|fossil|refinery|geotherm|nuclear|uranium|drought|flood|conservanc|land|Lamu|Turkana|Siaya|environment|Dangote|greenwash|emission|deforest|mining|pipeline|EACOP|Lokichar|Kipevu|Tullow|Gulf Energy|Magadi|Anza|Mandera|Wajir|NOCK)/i;
 
 const SYSTEM =
   "You screen Kenyan/African climate & environment media for the hub's Narrative-disinfo queue. A human editor reviews every draft, so flag items worth a second look. " +

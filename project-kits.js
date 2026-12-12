@@ -7,7 +7,7 @@
 /* The fundable-project portfolio — single source of truth for the hub (Je, Hatua?) and the admin console (Match & notify). */
 var PROJECTS = [
  { lane:"document", title:"North-Eastern Water Watch", status:"idea",
-   pitch:"Place a documentation partner across Wajir, Mandera and Garissa — the coalition's largest blind spot — to record aquifer depletion, unregulated drilling and exploration blocks.",
+   pitch:"Place a documentation partner across Wajir, Mandera and Garissa — the coalition's largest blind spot — to record aquifer depletion, unregulated drilling and exploration blocks — now including the Anza and Mandera basin blocks in the 2026 licensing round.",
    gap:"North Eastern water: real pressure, no local response, and the radar barely registers it.",
    county:"Wajir · Mandera · Garissa", sector:"Water", budget:"KES 3.2M / 12 mo", funder:"FIMI Ayni · AJWS" },
  { lane:"document", title:"Taita Taveta Minerals Monitor", status:"idea",
@@ -66,7 +66,7 @@ var PROJECTS = [
    county:"Marsabit · Isiolo · Samburu", sector:"Land & forest", budget:"KES 4.8M / 18 mo", funder:"NAMATI · UAF-Africa" },
 
  { lane:"build", title:"Northern Rangelands Documentation Corps", status:"dev",
-   pitch:"Fund the Wajir, Marsabit and Mandera groups now on the map to run a shared documentation and early-warning corps across the ASAL north — the region the media never covers.",
+   pitch:"Fund the Wajir, Marsabit and Mandera groups now on the map to run a shared documentation and early-warning corps across the ASAL north — the region the media never covers — with oil and gas exploration in the Anza and Mandera basins added to what it watches.",
    gap:"North Eastern & Eastern water/land: newly-mapped local groups, no shared reporting capacity.",
    county:"Wajir · Marsabit · Mandera", sector:"Water · Land", budget:"KES 9.0M / 24 mo", funder:"FIMI Ayni · HIVOS" },
  { lane:"build", title:"Lake Victoria Basin Response Hub", status:"idea",
@@ -97,7 +97,15 @@ var PROJECTS = [
  { lane:"build", title:"Oil Corridor Transparency Campaign", status:"idea",
    pitch:"Build a public campaign, led by KOGWG, on the undisclosed deals along Kenya's new oil chain — the production-sharing contract's 85% cost-oil clause, the 25-year Kipevu storage contract and the county and community revenue shares — using Access to Information requests and plain-language briefings.",
    gap:"From wellhead to Kipevu: the key contracts are not public, and only a consumer petition is testing them.",
-   county:"Turkana · Mombasa", sector:"Oil & gas", budget:"KES 4.5M / 12 mo", funder:"HBS · HIVOS" }
+   county:"Turkana · Mombasa", sector:"Oil & gas", budget:"KES 4.5M / 12 mo", funder:"HBS · HIVOS" },
+ { lane:"challenge", title:"Magadi Basin Consent & Benefits Watch", status:"idea",
+   pitch:"Work with the Magadi group ranches and SORALO to set the community's own consent and benefit terms before any Block 14T drilling or re-tender of the Lake Magadi mining rights — documenting water, health and job losses since the Tata shutdown and following the three cases in court.",
+   gap:"Magadi: the mining rights are being re-tendered and oil is in play, but the response is about Tata and jobs, with no organised voice on consent.",
+   county:"Kajiado", sector:"Oil & gas · Minerals · Land", budget:"KES 4.0M / 12 mo", funder:"AJWS · Fund for Global Human Rights" },
+ { lane:"challenge", title:"Northern Basins Pre-Licensing FPIC Clinic", status:"idea",
+   pitch:"Paralegal, community-land registration and consent support across Isiolo, Wajir, Mandera and Garissa before Anza and Mandera basin blocks are awarded — building on the 2014 Ajuran ruling and KOGWG's call for consent before licensing.",
+   gap:"Northern basins: blocks are back on the market and the road is opening access, but communities have no organised legal support for the licensing round.",
+   county:"Isiolo · Wajir · Mandera · Garissa", sector:"Oil & gas · Land", budget:"KES 5.5M / 18 mo", funder:"NAMATI · FIMI Ayni" }
 ];
 window.MZK_PROJECTS = PROJECTS;
 
@@ -934,6 +942,81 @@ var KITS = {
     {t:"State-backed Gulf Energy bags Sh93.68b oil storage deal",u:"https://www.standardmedia.co.ke/business/article/2001556452/state-backed-gulf-energy-bags-sh93-68b-oil-storage-deal",k:"article",s:"The Standard (Aug 2026)",w:"The 25-year KPRL contract."},
     {t:"Gulf Energy's Sh94bn KPC deal raising serious concentration questions",u:"https://cofek.africa/news/exaggerated-asset-accumulation-and-gulf-energy-s-sh94bn-kpc-deal-raising-serious-concentration",k:"article",s:"Cofek",w:"Gulf's reach across import, storage and production."},
     {t:"Turkana residents renew calls for greater share and transparency",u:"https://www.standardmedia.co.ke/counties/article/2001553962/turkana-residents-renew-calls-for-greater-share-and-transparency-in-gulf-energy-oil-deal",k:"article",s:"The Standard (Jul 2026)",w:"The 85% cost-oil clause and residents' demands."}]
+},
+"Magadi Basin Consent & Benefits Watch": {
+  id:"magadi-consent-benefits",
+  description:"Lake Magadi in Kajiado is at a turning point. The government suspended Tata Chemicals Magadi on 28 July 2026, ended its century-old concession and says the mining rights will be re-tendered to several firms. Residents have lost water, the area's only Level 4 hospital and jobs that ran through the company, and are split on whether Tata should return. Opposition leaders allege that oil, gas and lithium under Magadi are the real prize; the government has not answered that directly. Meanwhile NOCK holds Block 14T in the Magadi Basin and has centred its exploration on Shompole and Olkiramatian group ranches, with no public ESIA. The community's voice so far is about Tata and jobs; nobody is organising on consent for what comes next. This project helps the Magadi group ranches and SORALO set their own terms first.",
+  objectives:[
+    "Agree community consent and benefit terms, through the group ranches, before any Block 14T drilling or re-tender of the Lake Magadi rights",
+    "Document water, health and livelihood losses since the July 2026 shutdown",
+    "Make NOCK's Block 14T data, permits and plans public",
+    "Track and support the three court cases on Lake Magadi so the community's interests are heard"],
+  activities:[
+    "Hold barazas in each of the four group ranches, with separate sessions for women and youth",
+    "Draft a community consent protocol and model community development agreement with legal partners",
+    "Log water access, clinic visits and job losses household by household, with consent",
+    "Request NOCK's production sharing contract, survey results and any ESIA through Access to Information requests",
+    "Brief the Kajiado County Assembly and the Senate on the community's terms",
+    "Publish updates on the hub map and raia in English, Kiswahili and Maa"],
+  outcomes:[
+    "A community consent protocol exists before a new operator arrives",
+    "The costs of the shutdown are documented, not just asserted",
+    "Block 14T plans are public and open to scrutiny"],
+  partners:[
+    ["SORALO — South Rift Association of Land Owners","Community anchor; group ranch and conservancy networks"],
+    ["Magadi group ranches (Shompole, Olkiramatian, Ol Donyo Nyoike, Ol Keri)","Landholders and consent holders"],
+    ["Natural Justice","Community protocols and legal support"],
+    ["KOGWG — Kenya Oil & Gas Working Group","Extractives-governance expertise; convened by CANCO"],
+    ["deCOALonize","Coalition convenor; platform and communications"]],
+  legal:[
+    "Constitution of Kenya 2010, Arts. 10, 35, 40, 42, 63, 69, 71",
+    "Community Land Act 2016",
+    "Mining Act 2016: community development agreements",
+    "Petroleum Act 2019: community engagement and benefit sharing",
+    "Access to Information Act 2016"],
+  resources:[
+    {t:"Magadi residents face water, healthcare crisis after mining operations suspended",u:"https://www.standardmedia.co.ke/rift-valley/article/2001555168/magadi-residents-face-water-healthcare-crisis-after-mining-operations-suspended",k:"article",s:"The Standard (Aug 2026)",w:"Water, hospital and livelihood losses after the shutdown."},
+    {t:"Petitioner moves court to stop resumption of Magadi mining operations",u:"https://www.the-star.co.ke/counties/rift-valley/2026-08-12-petitioner-moves-court-to-stop-resumption-of-magadi-mining-operations",k:"case study",s:"The Star (Aug 2026)",w:"The host-community petition."},
+    {t:"Kenya now shifts focus to Magadi basin in oil search",u:"https://nation.africa/kenya/business/kenya-now-shifts-focus-to-magadi-basin-in-oil-search--4231696",k:"article",s:"Nation",w:"NOCK's Block 14T programme and budget."},
+    {t:"Free, Prior and Informed Consent: manual for project practitioners",u:"https://www.fao.org/3/I6190E/i6190e.pdf",k:"toolkit",s:"FAO",w:"Consent process the community can hold operators to."}]
+},
+"Northern Basins Pre-Licensing FPIC Clinic": {
+  id:"northern-basins-fpic",
+  description:"Kenya has restructured its oil and gas acreage into 50 blocks, six of them in the Anza basin and three in the Mandera basin, and at the Turkana launch in December 2026 the President invited investors into both. The 740km Isiolo–Wajir–Mandera road, due in 2030, is making the area far cheaper to reach. Most of the land is unregistered community land held by pastoralists. The last round of exploration here led to court cases (the Ajuran v Taipan ruling of 2014), protests over jobs, and broken local agreements, and the BP case in Marsabit shows what can be left behind. This clinic puts paralegal, land-registration and consent support in place before blocks are awarded, not after.",
+  objectives:[
+    "Help communities in Isiolo, Wajir, Mandera and Garissa register community land and understand their rights before licensing",
+    "Establish community consent protocols that operators and the State must follow",
+    "Get the licensing round's block list, terms and awardees published",
+    "Prepare a legal record for challenges where licensing ignores community rights"],
+  activities:[
+    "Train community paralegals in each county, working in Somali, Borana and Kiswahili",
+    "Support community land registration and land management committee elections",
+    "Run consent dialogues with elders, women and youth on what exploration would mean",
+    "File Access to Information requests with the State Department for Petroleum and EPRA on the licensing round",
+    "Brief county assemblies and MPs from the four counties",
+    "Link findings to KOGWG's national advocacy on consent before licensing"],
+  outcomes:[
+    "Communities hold registered land and written consent protocols before blocks are awarded",
+    "The licensing round's terms are public",
+    "Legal partners are ready to act if licensing breaks the law"],
+  partners:[
+    ["Natural Justice","Community land and consent support"],
+    ["KOGWG — Kenya Oil & Gas Working Group","National advocacy; consent before licensing"],
+    ["ALDEF Kenya — Arid Lands Development Focus","Wajir community anchor"],
+    ["Mandera Conservation Consortium (MaCoCo)","Mandera community anchor"],
+    ["Boran Council of Elders & Waso Professional Forum","Isiolo community anchor"],
+    ["Kituo Cha Sheria","Legal aid and litigation"]],
+  legal:[
+    "Constitution of Kenya 2010, Arts. 10, 35, 56, 63, 69, 71",
+    "Community Land Act 2016 and Community Land Regulations 2017",
+    "Petroleum Act 2019: licensing, community engagement and benefit sharing",
+    "Access to Information Act 2016",
+    "Ajuran community v Taipan Resources & others (High Court, 2014)"],
+  resources:[
+    {t:"Kenya to open new oil and gas blocks to investors in H2 2026",u:"https://the-star.co.ke/business/2026-02-06-kenya-to-open-new-oil-and-gas-blocks-to-investors-in-h2-2026",k:"article",s:"The Star (Feb 2026)",w:"The 50-block map by basin."},
+    {t:"Kenya: Court allows 3 companies to continue with oil exploration without interfering with locals' nomadic life",u:"https://www.business-humanrights.org/en/latest-news/kenya-court-allows-3-companies-to-continue-with-oil-exploration-without-interfering-with-locals-nomadic-life/",k:"case study",s:"Business & Human Rights Resource Centre",w:"The Ajuran precedent."},
+    {t:"Land owners affected by Isiolo-Mandera road project decry 'unfair compensation'",u:"https://citizen.digital/article/land-owners-affected-by-isiolo-mandera-road-project-decry-unfair-compensation-n352306",k:"article",s:"Citizen Digital (2026)",w:"Compensation that covers structures but not land."},
+    {t:"Free, Prior and Informed Consent: manual for project practitioners",u:"https://www.fao.org/3/I6190E/i6190e.pdf",k:"toolkit",s:"FAO",w:"Consent process communities can hold the State and operators to."}]
 }
 };
 /* ---- Funders named in the portfolio (verified Oct 2026) ---- */
