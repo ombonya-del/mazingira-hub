@@ -12,6 +12,12 @@
 //  - Reports real numbers: new_items / already_seen / per-feed status / Claude errors, so the
 //    GitHub run shows when it is broken instead of a meaningless "added" count.
 //
+// v3 (2026-12-13) — radar quality:
+//  - skips tag/topic/category pages (The Star's /topic/... pages were landing as "headlines")
+//  - skips articles published more than 14 days ago (about 1 in 4 new rows were re-surfaced old stories)
+//  - Claude now also marks each headline relevant/off-topic to climate & environmental justice in the
+//    same call, and off-topic ones (Jamhuri Day pageantry, road accidents) are not stored
+//
 // Deploy:  supabase functions deploy scan-sentiment --project-ref uueemckdoozsuowcqkhl
 // Secrets: ANTHROPIC_API_KEY, optional CRON_SECRET, optional SCANNER_MODEL
 
@@ -22,6 +28,8 @@ import { fetchAll, bingNews, TIME_BUDGET_MS, type Feed } from "../_shared/rss.ts
 const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const CRON_SECRET = Deno.env.get("CRON_SECRET") ?? "";
 const PER_FEED = 20, BATCH = 25;
+const MAX_AGE_MS = 14 * 864e5;
+const NOT_ARTICLE = /\/(topic|topics|tag|tags|category|categories|author|section)\//i;
 
 // curated source list — extend freely
 const FEEDS = [
@@ -54,7 +62,9 @@ function normDate(s: string | null): string {
 const SYSTEM = "You classify Kenyan climate/environmental-justice headlines by their stance toward the justice framing " +
   "(communities, accountability, climate justice). supportive = advances or sympathises with it; critical = dismisses or works " +
   "against it (e.g. uncritical promotion of fossil projects, attacks on activists); neutral = straight reporting. " +
-  'Reply ONLY with JSON: {"s":["supportive"|"neutral"|"critical", ...]} with exactly one entry per numbered headline, in order.';
+  "Also mark whether each headline is relevant to climate, environment, land, extractives, energy, water or conservation in " +
+  "Kenya/East Africa (r=1) or off-topic (r=0, e.g. ceremonies, accidents, sport, politics with no environmental angle). " +
+  'Reply ONLY with JSON: {"s":["supportive"|"neutral"|"critical", ...],"r":[1|0, ...]} with exactly one entry per numbered headline in each array, in order.';
 
 Deno.serve(async (req) => {
   if (CRON_SECRET && req.headers.get("x-cron-secret") !== CRON_SECRET) {
@@ -83,11 +93,14 @@ Deno.serve(async (req) => {
     }));
     const debug: Record<string, string> = {};
     const seen = new Set<string>();
+    let skipped_old = 0, skipped_offtopic = 0;
     const cand: { source: string; type: string; title: string; url: string; published_at: string; snippet: string | null }[] = [];
     for (const { f, r } of per) {
       Object.assign(debug, r.debug);
-      for (const it of r.all.filter((i) => ENV.test(i.title)).slice(0, PER_FEED)) {
+      for (const it of r.all.filter((i) => ENV.test(i.title) && !NOT_ARTICLE.test(i.link)).slice(0, PER_FEED)) {
         if (seen.has(it.link)) continue; seen.add(it.link);
+        const t = it.pubDate ? Date.parse(it.pubDate) : NaN;
+        if (!isNaN(t) && Date.now() - t > MAX_AGE_MS) { skipped_old++; continue; }
         cand.push({ source: f.source, type: f.type, title: it.title, url: it.link, published_at: normDate(it.pubDate), snippet: clean(it.desc, it.title) });
       }
     }
@@ -103,16 +116,19 @@ Deno.serve(async (req) => {
     for (let i = 0; i < fresh.length; i += BATCH) {
       if (Date.now() - started > TIME_BUDGET_MS) { timed_out = true; break; }
       const batch = fresh.slice(i, i + BATCH);
-      const res = await askJson(SYSTEM, batch.map((b, n) => `${n + 1}. ${b.title}`).join("\n"), 400, 30000);
+      const res = await askJson(SYSTEM, batch.map((b, n) => `${n + 1}. ${b.title}`).join("\n"), 700, 30000);
       llm.record(res);
       const st: string[] = Array.isArray(res.data?.s) ? res.data.s : [];
+      const rel: unknown[] = Array.isArray(res.data?.r) && res.data.r.length === batch.length ? res.data.r : [];
+      const keep = batch.map((_, n) => !(rel.length && (rel[n] === 0 || rel[n] === "0" || rel[n] === false)));
+      skipped_offtopic += keep.filter((k) => !k).length;
       const rows = batch.map((b, n) => ({
         source: b.source, source_type: b.type, title: b.title, url: b.url, published_at: b.published_at, snippet: b.snippet,
         stance: ["supportive", "neutral", "critical"].includes(String(st[n]).toLowerCase()) ? String(st[n]).toLowerCase() : "neutral",
-      }));
+      })).filter((_, n) => keep[n]);
       // store even if scoring failed (stance falls back to neutral) — the radar must not go stale
-      const { error, count } = await supabase.from("sentiment_items")
-        .upsert(rows, { onConflict: "url", ignoreDuplicates: true, count: "exact" });
+      const { error, count } = rows.length ? await supabase.from("sentiment_items")
+        .upsert(rows, { onConflict: "url", ignoreDuplicates: true, count: "exact" }) : { error: null, count: 0 };
       if (!error) inserted += count ?? rows.length;
       if (res.fatal) { // key/credit/model problem: store the rest unscored and stop calling Claude
         const rest = fresh.slice(i + BATCH).map((b) => ({ source: b.source, source_type: b.type, title: b.title, url: b.url, published_at: b.published_at, snippet: b.snippet, stance: "neutral" }));
@@ -120,7 +136,7 @@ Deno.serve(async (req) => {
         break;
       }
     }
-    return new Response(JSON.stringify({ new_items: inserted, already_seen: cand.length - fresh.length, candidates: cand.length, timed_out, llm, debug }),
+    return new Response(JSON.stringify({ new_items: inserted, already_seen: cand.length - fresh.length, candidates: cand.length, skipped_old, skipped_offtopic, timed_out, llm, debug }),
       { headers: { "content-type": "application/json" } });
   } catch (e) {
     return new Response(JSON.stringify({ error: String(e), llm }), { status: 500, headers: { "content-type": "application/json" } });

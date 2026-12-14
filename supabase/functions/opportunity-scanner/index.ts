@@ -12,17 +12,29 @@
 //  - Claude failures are reported (llm.errors / llm.sample_error) instead of being
 //    silently counted as "skipped" (every candidate was "skipped" Oct 17 and Nov 9).
 //
+// v3 changes (2026-12-13) — it had failed on most runs since 30 Nov and saved nothing since Sept:
+//  - Every insert failed silently: resources.deadline_iso was never added to the live database.
+//    Run supabase/opportunities-fix.sql first. Insert errors are now counted and reported, and the
+//    GitHub run goes red if every insert fails.
+//  - Runs were cut off at Supabase's 150s limit (HTTP 504 IDLE_TIMEOUT): up to 40 candidates were
+//    checked one after another (page fetch + Claude call each). v3 checks 4 at a time with shorter
+//    timeouts and stops starting new work at 95s, so it always returns its report.
+//  - Rejected links were never remembered, so every run re-checked the same junk first. Every judged
+//    link now goes into opportunity_seen and is skipped next time.
+//
 // Deploy:  supabase functions deploy opportunity-scanner --project-ref uueemckdoozsuowcqkhl
 // Secrets: CRON_SECRET, ANTHROPIC_API_KEY, optional RELIEFWEB_APPNAME, optional SCANNER_MODEL
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { askJson, LlmStats } from "../_shared/llm.ts";
-import { bingNews, fetchAll, googleNews, TIME_BUDGET_MS, type Feed, type FeedItem } from "../_shared/rss.ts";
+import { bingNews, fetchAll, googleNews, type Feed, type FeedItem } from "../_shared/rss.ts";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const CRON_SECRET = Deno.env.get("CRON_SECRET") ?? "";
 const RELIEFWEB_APPNAME = Deno.env.get("RELIEFWEB_APPNAME") ?? "";
-const MAX_CANDIDATES = 40;   // bound per-run fetch + LLM cost
+const MAX_CANDIDATES = 32;   // bound per-run fetch + LLM cost
+const CONCURRENCY = 4;
+const BUDGET_MS = 95_000;     // stop starting new checks here; Supabase cuts the function off at 150s
 
 const Q1 = 'Africa (climate OR environment OR conservation OR "just transition") ("call for proposals" OR grant OR fellowship)';
 const Q2 = 'Kenya OR "East Africa" (climate OR environment OR biodiversity) (grant OR "call for applications" OR funding)';
@@ -68,7 +80,7 @@ async function reliefweb(): Promise<{ items: FeedItem[]; status: string }> {
 
 async function pageText(url: string): Promise<string> {
   try {
-    const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 MazingiraKenyaScanner/2.0" }, signal: AbortSignal.timeout(12000) });
+    const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 MazingiraKenyaScanner/2.0" }, signal: AbortSignal.timeout(8000) });
     if (!r.ok) return "";
     const html = await r.text();
     return html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ")
@@ -95,33 +107,53 @@ Deno.serve(async (req) => {
     const rw = await reliefweb(); debug["ReliefWeb v2"] = `${rw.status}/${rw.items.length}`; all.push(...rw.items);
 
     const rough = all.filter((x) => relevant(x.title));
-    const { data: existing } = await sb.from("resources").select("url").in("url", rough.map((x) => x.link));
-    const have = new Set((existing || []).map((e: any) => e.url));
+    const links = rough.map((x) => x.link);
+    const have = new Set<string>();
+    for (let i = 0; i < links.length; i += 100) {
+      const chunk = links.slice(i, i + 100);
+      const [a, b] = await Promise.all([
+        sb.from("resources").select("url").in("url", chunk),
+        sb.from("opportunity_seen").select("url").in("url", chunk),
+      ]);
+      (a.data || []).forEach((e: any) => have.add(e.url));
+      (b.data || []).forEach((e: any) => have.add(e.url));
+    }
     const fresh = rough.filter((x) => !have.has(x.link));
     const cands = fresh.slice(0, MAX_CANDIDATES);
 
-    let inserted = 0, rejected = 0, failed = 0, aborted = false, timed_out = false;
-    for (const c of cands) {
-      if (Date.now() - started > TIME_BUDGET_MS) { timed_out = true; break; }
-      const body = await pageText(c.link);
-      const res = await askJson(system(today), `TITLE: ${c.title}\nURL: ${c.link}\n\nPAGE:\n${body}`.slice(0, 5000), 350);
-      llm.record(res);
-      if (res.err) { failed++; if (res.fatal) { aborted = true; break; } continue; }
-      const x = res.data;
-      if (!x.keep) { rejected++; continue; }
-      const deadline = (x.deadline && String(x.deadline).trim()) || "Rolling";
-      const meta = [x.opp_type, c.source, deadline !== "Rolling" ? `closes ${deadline}` : "Rolling"].filter(Boolean).join(" · ");
-      const { error } = await sb.from("resources").insert({
-        category: "Opportunities", title: String(c.title).slice(0, 300),
-        meta, url: c.link, kind: "LINK", by: c.source, published: false,
-        opp_type: x.opp_type ?? null, deadline,
-        deadline_iso: /^\d{4}-\d{2}-\d{2}$/.test(String(x.deadline_iso)) ? x.deadline_iso : null,
-        amount: x.amount ?? null, eligibility: x.eligibility ?? null,
-      });
-      if (!error) { inserted++; have.add(c.link); }
+    let inserted = 0, rejected = 0, failed = 0, aborted = false, timed_out = false, insert_errors = 0, insert_sample = "";
+    const seen: { url: string; verdict: string }[] = [];
+    let next = 0;
+    async function worker() {
+      while (next < cands.length) {
+        if (aborted) return;
+        if (Date.now() - started > BUDGET_MS) { timed_out = true; return; }
+        const c = cands[next++];
+        const body = await pageText(c.link);
+        const res = await askJson(system(today), `TITLE: ${c.title}\nURL: ${c.link}\n\nPAGE:\n${body}`.slice(0, 5000), 350, 20000);
+        llm.record(res);
+        if (res.err) { failed++; if (res.fatal) aborted = true; continue; }   // not remembered: retried next run
+        const x = res.data;
+        if (!x.keep) { rejected++; seen.push({ url: c.link, verdict: body ? "rejected" : "dead" }); continue; }
+        const deadline = (x.deadline && String(x.deadline).trim()) || "Rolling";
+        const meta = [x.opp_type, c.source, deadline !== "Rolling" ? `closes ${deadline}` : "Rolling"].filter(Boolean).join(" · ");
+        const { error } = await sb.from("resources").insert({
+          category: "Opportunities", title: String(c.title).slice(0, 300),
+          meta, url: c.link, kind: "LINK", by: c.source, published: false,
+          opp_type: x.opp_type ?? null, deadline,
+          deadline_iso: /^\d{4}-\d{2}-\d{2}$/.test(String(x.deadline_iso)) ? x.deadline_iso : null,
+          amount: x.amount ?? null, eligibility: x.eligibility ?? null,
+        });
+        if (error) { insert_errors++; insert_sample ||= error.message.slice(0, 160); }
+        else { inserted++; seen.push({ url: c.link, verdict: "kept" }); }
+      }
     }
+    await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+    if (seen.length) await sb.from("opportunity_seen").upsert(seen, { onConflict: "url", ignoreDuplicates: true });
+
     return new Response(JSON.stringify({
       candidates: cands.length, already_seen: rough.length - fresh.length, inserted, rejected, failed, aborted, timed_out,
+      insert_errors, insert_sample, secs: Math.round((Date.now() - started) / 1000),
       before_relevance: all.length, today, llm, debug,
     }), { headers: { "content-type": "application/json" } });
   } catch (e) {
