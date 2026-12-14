@@ -15,6 +15,62 @@ Classification key: `vf` = false / bad-faith (red) · `vm` = misleading (amber) 
 
 ---
 
+## 2026-12-14 — 3 new drafts queued
+
+Queue script: `scripts/queue-disinfo-2026-12-14.sh`. All three written to Supabase as drafts via the
+connected Chrome (same-origin POST /rest/v1/disinfo_items, 201) — the Mac device-bridge shell could not
+reach supabase.co directly this run (curl → HTTP 000), so Chrome was the writer. Status: **awaiting admin
+review**. Deduped against the currently-published `disinfo_items` (71 rows / 55 unique source URLs read via
+anon GET — none of the three source URLs present) and the full prior log (2026-09-19 → 2026-12-08). A
+PesaCheck "clouds and albedo" denial item surfaced in search but was dropped as already published. This run
+spread across three distinct, so-far-unfiled mechanisms: a Kenya-specific fabricated-gazette impersonation, a
+denialist "humans aren't the main cause of rising CO₂" talking point built on a predatory-journal study, and
+a climate-and-health (mosquito-borne disease) link-denial relevant to East Africa.
+
+1. **Fabricated official document / impersonation (`vf`) — "A gazette notice signed by CS Barasa says the government is fencing off Kaptagat forest"**
+   - Narrative (Facebook, shared Sep 2025; impersonation pattern still recurring): a Kenya Gazette notice
+     dated 9 Sep 2025 attributed to Environment CS Deborah Barasa announces phased fencing of Kaptagat forest
+     (Uasin Gishu) under KFS, with penalties for entry/logging/cultivation — framed as the state locking
+     communities out.
+   - Fuller picture: the notice is fake. The Ministry of Environment dismissed it the same day, saying "no
+     such Gazette Notice has been issued" and calling it false/fake. Africa Check found it in no official
+     record: Kenya Law's gazette archive listed only three notices for Sep 2025, none on Kaptagat, and no
+     reputable outlet reported it. The forgery works because a real fencing plan for degraded Kaptagat does
+     exist and has met local resistance — so a fake "it's now official" notice feels plausible. Fabricated
+     official documents attributed to named ministers are a recurring Kenyan environment/land disinfo tactic;
+     verify via the Kenya Law gazette archive, not a Facebook screenshot.
+   - Source: Africa Check (18 Sep 2025) — https://africacheck.org/fact-checks/meta-programme-fact-checks/kenyan-government-rubbishes-fake-online-gazette-notice
+
+2. **Climate denial / misrepresented predatory-journal study (`vf`) — "Humans are not the primary driver of rising atmospheric CO₂"**
+   - Narrative (Facebook/social media, 2025, still shared): a blog post cites a "peer-reviewed study" to claim
+     humans aren't responsible for the CO₂ rise and that there are "no signs" of fossil-fuel CO₂ emissions.
+   - Fuller picture: the study has a single author known for papers rejecting mainstream climate science and
+     ran in an MDPI journal repeatedly accused of weak peer review. Mauna Loa shows CO₂ climbing since the
+     1950s to 426.91 ppm (June 2024) — higher than any point in 800,000 years (ice cores) — tracking human
+     emissions since the Industrial Revolution; the added carbon's isotopic fingerprint matches fossil fuels,
+     and emissions are ~double what ocean/land sinks absorb, so the excess accumulates. The IPCC: the increase
+     is "unequivocally caused by emissions from human activities." One contrarian paper in a questionable
+     journal doesn't outweigh that. (Distinct from the earlier "gas physics disproves CO₂ warming" and
+     "temperature graphs show no warming" items: this one targets the SOURCE of the CO₂ rise, not the
+     greenhouse mechanism.)
+   - Source: PesaCheck (14 Jan 2025) — https://pesacheck.org/false-humans-are-the-primary-drivers-of-carbon-dioxide-increase-in-the-atmosphere/
+
+3. **Climate-health link denial / missing context (`vc`) — "It's scientifically unsubstantiated that climate change drives the chikungunya / mosquito-borne-disease surge"**
+   - Narrative (blog/social media, 2025): a post attacks an Aug 2025 New York Times report, calling the
+     climate–chikungunya link "scientifically unsubstantiated" and implying the surge is only about
+     urbanisation and travel, not warming.
+   - Fuller picture: urbanisation and travel do matter, but stripping out climate is misleading. Lancet and
+     Nature research links warming, humidity and extreme rainfall to the expanding range of the Aedes (tiger)
+     mosquito, longer transmission seasons and bigger outbreaks, and projects enlarged vector-suitable areas
+     across Africa. This is live for East Africa, where Aedes is established and coastal/urban chikungunya
+     outbreaks have occurred; "just urbanisation and travel" downplays a well-evidenced climate driver and
+     weakens the case for climate-informed public-health preparedness. PesaCheck rated it "Missing Context".
+     (Distinct from the earlier "climate change is not negatively impacting global health" item: this is the
+     specific vector-borne-disease link-denial.)
+   - Source: PesaCheck (30 Oct 2025) — https://pesacheck.org/fact-checked-is-climate-change-causing-a-chikungunya-surge/
+
+---
+
 ## 2026-12-08 — 3 new drafts queued
 
 Queue script: `scripts/queue-disinfo-2026-12-08.sh`. All three written to Supabase as drafts via the
