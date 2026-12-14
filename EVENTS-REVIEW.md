@@ -1,5 +1,41 @@
 # Events Watch — Admin Review Queue
 
+**Run date (TODAY): 2026-12-14**
+Coalition: MazingiraKenya · Prepared by: Events Watch (automated, device-bound)
+Scope: upcoming climate & environmental-justice events on or after 2026-12-14, relevant to Kenya/East Africa, pan-Africa, or globally significant to African climate justice.
+
+> ✅ **Queueing status:** 3 NEW verified events below were written **straight to Supabase as drafts (`published=false`, `source=watch`)** via the connected-Chrome write path — all three inserts returned **HTTP 201**. Review and Accept/Reject them in **admin → Events review**. Nothing is public until an admin Accepts. (The Mac device-bridge shell could not reach Supabase this run — `curl` returned HTTP 000 / exit 56, host blocked by the proxy — so the connected Chrome was used as the writer, as designed. Anon `select` on `calendar_events` returned `[]`, i.e. 0 published rows, confirming prior drafts remain pending admin review.)
+
+**Verification notes:** Each item was confirmed against its organiser page and is future-dated (on/after 2026-12-14).
+- **AMCEN-21 — Twenty-first Ordinary Session of the African Ministerial Conference on the Environment** — **17–23 Mar 2027**, UN Conference Centre, Addis Ababa, Ethiopia. Confirmed verbatim on the UNEP event page: "hosted in Ethiopia from 17 to 23 March 2027 in Addis Ababa" (structured Start 17 Mar 2027 / End 23 Mar 2027), theme "Fiscal resilience through nature and climate investments", convened with UNECA's COM-59. Africa's apex environmental-governance ministerial — squarely in scope. **New:** AMCEN-21 was reviewed and dropped in the 2026-11-23 / 11-30 / 12-08 runs because the UNEP page and ECA mirror were unreachable and no firm dates could be verified; firm dates are now published, so it is queued for the first time. (Format — in person vs hybrid — not stated on the page; queued as "In person" as it is physically convened in Addis.)
+- **African Geographies for a Sustainable Future Conference 2027 (AGSF)** — **27–30 Apr 2027**, University of Embu, Embu, Kenya. Confirmed on the official conference site (agsf.embuni.ac.ke): "27th–30th April 2027", hosted by the University of Embu, tagline "Climate Resilience, Spatial Innovation and Societal Transformation", with sub-themes including "Climate Change, Adaptation and Resilient Landscapes" and "Climate Finance, Climate Justice, Natural Capital and Sustainable Investment". A Kenyan, climate-justice-forward academic convening — clearly in scope.
+- **2nd African SDEWES Conference 2027** — **20–24 Jul 2027**, Dar es Salaam, Tanzania. Confirmed on the organiser site (tanzania2027.sdewes.org): "20-24 July 2027", "Dar es Salaam, Tanzania", organised by the SDEWES Centre; a multidisciplinary East African sustainability conference on integrated energy, water and environment systems with climate-change mitigation/adaptation, net-zero strategies, renewable energy, the water–energy–food nexus and nature-based solutions central. **Scope note for admin:** this is a technical/academic sustainability-science conference — queued as a draft so the admin can judge fit; reject if considered too technical (precedent: SETAC Africa 13th, queued 2026-11-16).
+
+**Candidates reviewed and dropped this run:** 5th Africa Regional Conference on Loss and Damage (PACJA, Lilongwe, Malawi) — directly climate-justice, but PACJA has already published a communiqué and "key voices from" write-ups → the event has **already taken place** (no 6th/2027 edition announced) → dropped. Our Ocean Conference 2027 (12th, Halifax, Canada, spring 2027) — not African-hosted / not African-focused → dropped. IUCN World Protected & Conserved Areas Congress 2027 (Panama City, from 4 Sep 2027) — not African-focused → dropped. Africa Climate Week 2027, GLF Africa 2027, Mission 300 Africa Energy Summit (2027 edition), SEforALL Global Forum 2027, Adaptation Futures #9, Climate Chance Africa 2027, APAC (next Africa Protected Areas Congress) — **no firm public 2027 dates published yet** (skipped per the verified-firm-date rule). Assorted aggregator/conferencealerts listings (e.g. Dire Dawa "Geography and Climate Change Adaptation" 23 Jun 2027) — predatory/aggregator-only sourcing, not verifiable against an organiser → dropped. Already-queued and **not re-inserted:** COP32 (Addis Ababa, 8–19 Nov 2027), UNEA-8 (Nairobi, 6–10 Dec 2027), ARFSD-13 (Addis Ababa, 27–29 Apr 2027), ACSJ 2027 (Nairobi, 26–28 Apr 2027), AEW 2027, Africa Energy Indaba 2027, 2nd ESG & Climate Africa Summit (2027), 2nd Africa Clean Cooking Summit, AGES 2027, BACE 2027, Solar Africa Kenya 2027, Lagos Climate Week 2027, SETAC Africa 13th 2027, Intersolar Africa 2027, What Works Climate Solutions Summit 2027, UNESCO WCESD 2027, IMPAC6, 3rd Eastern Africa Agroecology Conference, 5th African Symposium on Climate Change Adaptation, Global Youth Summit for Climate Change 2026.
+
+---
+
+## Drafts queued this run (3) — all published=false, source=watch
+
+| # | Event | Date(s) | Location | Mode | Host | Status |
+|---|-------|---------|----------|------|------|--------|
+| 1 | AMCEN-21 — 21st Ordinary Session of the African Ministerial Conference on the Environment | 17–23 Mar 2027 | UN Conference Centre, Addis Ababa, Ethiopia | In person | UNEP / AMCEN Secretariat (w/ UNECA COM-59) | INSERTED 201 |
+| 2 | African Geographies for a Sustainable Future Conference 2027 (AGSF) | 27–30 Apr 2027 | University of Embu, Embu, Kenya | In person | University of Embu | INSERTED 201 |
+| 3 | 2nd African SDEWES Conference 2027 | 20–24 Jul 2027 | Dar es Salaam, Tanzania | In person | SDEWES Centre | INSERTED 201 |
+
+**New this run (not previously logged):** all 3 above.
+
+**Dedupe:** Checked against the 2026-12-08 (ARFSD-13), 2026-11-30 (AEW 2027), 2026-11-23 (ACSJ 2027), 2026-11-16 (Solar Africa Kenya 2027, Lagos Climate Week 2027, SETAC Africa 13th 2027), 2026-11-09 (UNESCO WCESD 2027, Intersolar Africa 2027, What Works Climate Solutions Summit 2027), 2026-10-26, 2026-10-19 and the 2026-10-09 / 09-29 / 09-22 / 09-19 runs — **none re-queued**. AMCEN-21, AGSF 2027 and the 2nd African SDEWES Conference 2027 have not appeared in any prior run (AMCEN-21 was previously only noted as "page unreachable / dates not published").
+
+Reproducible record: `scripts/queue-events-2026-12-14.sh`.
+
+*Approved events go live only when a human admin clicks Accept in the admin Events review tab. This log is a draft queue, not a publication.*
+
+---
+
+<!-- ================= PREVIOUS RUNS BELOW ================= -->
+# Events Watch — Admin Review Queue
+
 **Run date (TODAY): 2026-12-08**
 Coalition: MazingiraKenya · Prepared by: Events Watch (automated, device-bound)
 Scope: upcoming climate & environmental-justice events on or after 2026-12-08, relevant to Kenya/East Africa, pan-Africa, or globally significant to African climate justice.
