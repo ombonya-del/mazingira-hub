@@ -893,6 +893,15 @@ table.matrix tbody th{
 .cty:hover path, .cty.sel path{ stroke:var(--text); stroke-width:2.2; }
 /* Map carries no baked-in labels — naming happens in the tooltip and side panel. */
 .legnote{ margin-left:auto; text-transform:none; letter-spacing:0; font-weight:400; max-width:52ch; line-height:1.5; }
+.newtag{ display:inline-block; margin-left:6px; padding:1px 6px; border-radius:3px; background:var(--ember-hot); color:#160B03; font-family:var(--mono); font-size:.6rem; letter-spacing:.06em; text-transform:uppercase; vertical-align:2px; }
+.recent{ margin:0 12px 14px; padding:12px 14px; border:1px solid var(--line, rgba(127,127,127,.25)); border-radius:6px; }
+.recent h4{ margin:0 0 8px; font-family:var(--mono); font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+.recent ul{ list-style:none; margin:0; padding:0; }
+.recent li{ margin:0; }
+.recent button{ all:unset; cursor:pointer; display:flex; gap:10px; justify-content:space-between; width:100%; padding:6px 0; font-size:.78rem; line-height:1.4; border-top:1px dashed var(--line, rgba(127,127,127,.2)); }
+.recent li:first-child button{ border-top:0; }
+.recent button:hover b, .recent button:focus-visible b{ text-decoration:underline; }
+.recent button span{ color:var(--muted-dim); white-space:nowrap; font-size:.7rem; }
 .mapfoot{ margin:0; padding:0 12px 14px; font-size:.68rem; color:var(--muted-dim); line-height:1.6; }
 .mapfoot code{ font-family:var(--mono); font-size:.92em; color:var(--muted); }
 .dllink{ color:var(--green); font-weight:700; white-space:nowrap; }
@@ -2044,6 +2053,7 @@ function cleanEmail(v){
           <span id="legNote" class="legnote"></span>
         </div>
         <div class="reslegend" id="resLegend" aria-label="Resource site key"></div>
+        <div class="recent" id="recentPins" aria-label="Recently added to the map" hidden></div>
         <p class="mapfoot">Real county boundaries, simplified from 30,308 points to 1,470 for page weight.
           Resource markers show the sites actually being extracted or under pressure.
           <button type="button" class="linkbtn openScore">Score a county →</button></p>
@@ -3710,6 +3720,33 @@ var GEO={
    water and forest assets under pressure from it. Positions are real,
    projected into the same viewBox as the county boundaries.
    ================================================================= */
+/* When an entry was added to the hub. Directory cards added in the last 45 days sort to the top
+   with a "New" label; map sites added in that window are listed under the map.
+   Add a line here whenever new organisations or sites go in. */
+var ADDED = {
+  /* Magadi + Isiolo–Wajir–Mandera oil & gas pack */
+  "SORALO — South Rift Association of Land Owners":"2026-12-12",
+  "Magadi group ranches (Shompole, Olkiramatian, Ol Donyo Nyoike, Ol Keri)":"2026-12-12",
+  "Pastoralist Peoples Initiative (PPI)":"2026-12-12",
+  "Boran Council of Elders &amp; Waso Professional Forum":"2026-12-12",
+  "NOCK — National Oil Corporation of Kenya":"2026-12-12",
+  "Tata Chemicals Magadi":"2026-12-12",
+  "Block 14T — Magadi Basin":"2026-12-12",
+  "Mandera basin blocks":"2026-12-12",
+  "Anza basin blocks":"2026-12-12",
+  "Magadi soda ash":"2026-12-12",
+  /* Turkana oil pack */
+  "TIPD — Turkana Indigenous People Action for Development":"2026-11-23",
+  "Turkana Extractive Consortium":"2026-11-23",
+  "Kituo Cha Sheria":"2026-11-23",
+  "Cofek — Consumers Federation of Kenya":"2026-11-23",
+  "Gulf Energy E&amp;P":"2026-11-23",
+  "Lokichar oil basin":"2026-11-23",
+  "Kipevu Oil Terminal II — crude storage":"2026-11-23"
+};
+var NEW_DAYS = 45;
+function isNew(name){ var d = ADDED[name]; return !!d && (Date.now() - Date.parse(d)) < NEW_DAYS*864e5; }
+function shortDate(d){ try{ return new Date(d+"T12:00:00").toLocaleDateString("en-GB",{ day:"numeric", month:"short" }); }catch(_){ return d; } }
 var RES=[
  ['Lokichar oil basin',120,136,'oil','Turkana','South Lokichar, Blocks T6 &amp; T7: drilling began 20 Nov 2026 at Amosing; first oil due 1 Dec at 20,000 bpd, trucked to Mombasa. Land compensation unsettled; legacy-pollution cases against Tullow pending.','Gulf Energy E&amp;P BV SEZ (bought Tullow\'s interests, Sept 2025)','operating'],
  ['Kipevu Oil Terminal II — crude storage',344,486,'oil','Mombasa','25-year KPRL contract (about KES 93.7bn) to store and export Turkana crude for Gulf Energy. Terms and selection undisclosed; Cofek petition in the High Court.','KPRL (Kenya Pipeline Co.) for Gulf Energy E&amp;P','operating'],
@@ -4007,6 +4044,29 @@ document.getElementById("resLegend").innerHTML = Object.keys(RES_TYPES).map(func
   '<span><svg viewBox="0 0 24 12" aria-hidden="true"><line x1="1" y1="6" x2="23" y2="6" '+
     'stroke="#9FB3A8" stroke-width="2.4" stroke-dasharray="7 5"/></svg>LAPSSET corridor</span>'+
   '<span style="text-transform:none; letter-spacing:0; color:var(--muted-dim)">Faded / dashed markers = proposed or stalled</span>';
+
+/* recently added map sites — click one to open its county */
+(function(){
+  var box = document.getElementById("recentPins"); if(!box) return;
+  var rows = RES.filter(function(r){ return isNew(r[0]); })
+    .sort(function(a,b){ return ADDED[a[0]] < ADDED[b[0]] ? 1 : -1; });
+  if(!rows.length) return;
+  box.innerHTML = '<h4>Recently added to the map</h4><ul>' + rows.map(function(r,i){
+    var cty = String(r[4]).split(/\s*[·,]\s*/)[0];
+    return '<li><button type="button" data-cty="'+cty+'"><b>'+r[0]+'</b><span>'+r[4]+' · '+shortDate(ADDED[r[0]])+'</span></button></li>';
+  }).join("") + '</ul>';
+  box.hidden = false;
+  box.querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click", function(){
+      selectCounty(b.dataset.cty);
+      /* on phones the county panel sits below the map: bring it into view */
+      if(window.matchMedia && window.matchMedia("(max-width: 900px)").matches){
+        var side = document.querySelector("#map .side");
+        if(side) try{ side.scrollIntoView({ behavior: reduce?"auto":"smooth", block:"start" }); }catch(_){}
+      }
+    });
+  });
+})();
 
 var resBtn = document.getElementById("resToggle");
 resBtn.addEventListener("click", function(){
@@ -4891,7 +4951,7 @@ document.getElementById("ctaDownload").addEventListener("click", function(){
 });
 renderBrief();
 
-var CATS = ["All","Community","Legal","Research","International","Funder","Coalition"];
+var CATS = ["All","Community","Legal","Research","International","Funder","Coalition","Contested"];
 var fWrap = document.getElementById("memberFilters"), mList = document.getElementById("memberList");
 CATS.forEach(function(c){
   var b = el("button","chip",c); b.type="button";
@@ -4940,10 +5000,16 @@ var ORG_WEB = {
 };
 function renderMembers(cat){
   mList.innerHTML="";
-  MEMBERS.filter(function(m){ return cat==="All"||m.c===cat; }).forEach(function(m){
+  var list = MEMBERS.filter(function(m){ return cat==="All"||m.c===cat; });
+  /* newest additions first, then the usual order */
+  list = list.map(function(m,i){ return { m:m, i:i, d: isNew(m.n) ? ADDED[m.n] : "" }; })
+    .sort(function(a,b){ return a.d===b.d ? a.i-b.i : (a.d < b.d ? 1 : -1); })
+    .map(function(x){ return x.m; });
+  if(!list.length){ mList.innerHTML = '<div class="pet-empty" style="margin-top:6px">No organisations in this group yet.</div>'; return; }
+  list.forEach(function(m){
     var web = ORG_WEB[m.n], c, go;
     var body = '<div class="member"><div class="avatar'+(m.e?" e":"")+'" aria-hidden="true">'+initials(m.n)+'</div>'+
-      '<div style="flex:1; min-width:0"><h3>'+m.n+'</h3><span class="meta">'+m.c+' · '+m.loc+'</span></div></div>'+
+      '<div style="flex:1; min-width:0"><h3>'+m.n+(isNew(m.n)?'<span class="newtag" title="Added '+shortDate(ADDED[m.n])+'">New</span>':'')+'</h3><span class="meta">'+m.c+' · '+m.loc+'</span></div></div>'+
       '<p>'+m.d+'</p>';
     if(web && !m.profile){
       c = el("a","card orgcard"); c.href = web; c.target = "_blank"; c.rel = "noopener noreferrer";
