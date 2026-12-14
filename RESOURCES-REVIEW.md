@@ -801,3 +801,28 @@ media briefs relies on this log; deduped against all previously logged URLs.
    https://x.com/NationAfrica/status/2081240595977343463
 3. **Invasive birds descend on Nairobi's Burma Market** — @NationAfrica · 2026-08-06
    https://x.com/NationAfrica/status/2085369687421194285
+
+---
+
+## Run 2026-12-14 (weekly Resources Watch) — 7 Resource drafts queued
+
+POSTed to `resources` (category="Resources", published=false, source=watch) via connected
+Chrome (same-origin fetch to `/rest/v1/resources` with the public anon key) — the Mac device
+shell cannot reach Supabase (verified HTTP 000 at fire time). Each returned **HTTP 201** —
+awaiting admin Accept/Reject. All 7 verified fetchable and deduped against every resource URL
+previously logged (through run 2026-12-08). Device-side replay: `scripts/queue-resources-2026-12-14.sh`.
+
+1. **State of the Climate Update for COP31** — WMO · Nov 2026
+   https://wmo.int/resources/publication-series/state-of-climate-update-cop/state-of-climate-update-cop31
+2. **Technical Statement from the 74th Greater Horn of Africa Climate Outlook Forum (GHACOF74)** — ICPAC (IGAD) · Aug 2026
+   https://www.icpac.net/publications/technical-statement-from-the-74th-greater-horn-of-africa-climate-outlook-forum-ghacof74/
+3. **Summary for Decision Makers — October to December 2026 Season** — ICPAC (IGAD) · Sep 2026
+   https://www.icpac.net/publications/summary-for-decision-makers-october-to-december-2026-season/
+4. **Unlocking Kenya's Carbon Market Potential** — FSD Kenya & Article Six Group · Jun 2026
+   https://www.fsdkenya.org/wp-content/uploads/2026/06/Unlocking-Kenyas-Carbon-Market-Potential-FSD-Kenya-Article-Six-Group-June-2026.pdf
+5. **Beyond the Illusion of Innovative Climate Finance at Scale in Africa: A Market-Informed Blueprint for Kenya's Just and Resilient Climate Transition** — CISL, University of Cambridge · May 2026
+   https://www.cisl.cam.ac.uk/resources/publications/beyond-illusion-innovative-climate-finance-scale-africa-market-informed-blueprint-kenyas-just-and
+6. **Protecting Children's Learning Futures: Quantifying Climate-Related Loss and Damage in Eastern and Southern Africa** — UNICEF (ESARO) · 2026
+   https://www.unicef.org/esa/media/17171/file/UNICEF-Protecting-Childrens-Learning-Futures-Technical-Analysis-Report-2026.pdf
+7. **Kenya's Third National Communication (NC3) to the UNFCCC** — Government of Kenya (MoECCF) · 2024
+   https://unfccc.int/sites/default/files/resource/MoECCF%20Kenya%20National%20Communication.pdf
