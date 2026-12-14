@@ -1,10 +1,10 @@
 /* MazingiraKenya Climate & Environmental Justice Hub — service worker
    App-shell caching for offline + fast loads. Bump CACHE to force an update. */
-const CACHE = "mazingira-hub-v132";
+const CACHE = "mazingira-hub-v133";
 const SHELL = [
   "/", "/index.html", "/manifest.webmanifest",
   "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png",
-  "/project-kits.js?v=4",
+  "/project-kits.js?v=5",
   "/baraza.js?v=1"
 ];
 

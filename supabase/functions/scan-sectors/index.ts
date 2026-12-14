@@ -29,20 +29,24 @@ const ENV = /(climate|environment|conservation|land|mining|mineral|energy|oil|ga
 const PAST_YEAR = new RegExp(`\\b(20[0-2]\\d)\\b`);
 const thisYear = new Date().getUTCFullYear();
 
-type Sector = { table: string; q: string; keep: (title: string) => boolean };
+// q = Google News query; bq = simpler Bing query (Bing News ignores most OR-grouping)
+type Sector = { table: string; q: string; bq: string[]; keep: (title: string) => boolean };
 const SECTORS: Sector[] = [
   {
     table: "extractive_signals",
+    bq: ["Kenya mining licence", "Kenya mining community", "Kenya oil exploration", "Kenya quarry sand harvesting"],
     q: 'Kenya (mining OR prospecting OR quarry OR "mining licence" OR fluorspar OR gold OR titanium OR "sand harvesting" OR chromite OR "oil exploration" OR "oil block" OR mineral)',
     keep: (t) => /(mining|miner|prospect|quarr|licen[cs]e|fluorspar|gold (?:min|deposit|field|rush|site|block|prospect)|titanium|sand harvest|chromite|explorat|mineral|drilling|seismic|tailings|\bcoal\b|refinery|extractive|oil block|oil field|lithium|rare earth)/i.test(t),
   },
   {
     table: "litigation_updates",
+    bq: ["Kenya Environment and Land Court", "Kenya court environment petition", "Kenya court mining ruling", "Kenya court land evictions ruling"],
     q: 'Kenya (court OR "Environment and Land Court" OR ELC OR tribunal OR judgment OR ruling OR petition) (environment OR mining OR land OR pollution OR coal OR conservation OR oil)',
     keep: (t) => /(court|tribunal|judgment|judgement|ruling|petition|affidavit|appeal|litigation|lawsuit|\bELC\b|injunction|conservatory|\bsued\b|\bsues\b|\bsuit\b|verdict|hearing)/i.test(t) && ENV.test(t),
   },
   {
     table: "policy_updates",
+    bq: ["Kenya environment bill", "Kenya climate policy", "Kenya public participation environment", "Kenya NEMA regulations", "Kenya energy bill senate"],
     q: 'Kenya (bill OR "public participation" OR gazette OR NEMA OR regulation OR parliament OR senate OR policy) (environment OR climate OR mining OR energy OR carbon OR land OR oil)',
     // the search query already pins the environment/energy/land angle, so no ENV check here
     keep: (t) => /(\bbills?\b|public participation|gazette|regulation|\bpolicy\b|parliament|senate|amendment|NEMA|\bEIA\b|benefit.sharing|county assembly|moratorium|licensing|framework|\bAct\b)/i.test(t)
@@ -50,6 +54,7 @@ const SECTORS: Sector[] = [
   },
   {
     table: "funding_opportunities",
+    bq: ["Africa climate grant call for proposals", "Kenya climate fund grant", "Africa environment fellowship applications open", "climate justice grant Africa"],
     q: '(Kenya OR Africa) (grant OR fellowship OR "call for proposals" OR "call for applications" OR funding) (climate OR environment OR "climate justice" OR conservation OR "land rights")',
     keep: (t) => /(grant|fellowship|call for proposal|call for application|applications open|funding|accreditation|sub.grant|\bfund\b|\baward\b|financing)/i.test(t)
       && !/scholarship|bursary|master'?s degree|\bPhD\b/i.test(t)
@@ -62,16 +67,18 @@ function splitTitle(t: string) {
   return m ? { title: m[1].trim(), source: m[2].trim() } : { title: t.trim(), source: null };
 }
 
-// Google first; if it fails (Google News 503s cloud IPs), the same query on Bing
+// Google first. If it errors OR comes back empty (Google News returns 503s, or a 200 with no
+// items, to cloud IPs), run the sector's simpler queries on Bing News instead.
 async function fetchSector(s: Sector, delayMs: number) {
   await new Promise((ok) => setTimeout(ok, delayMs));
   const g = await fetchAll([googleNews(s.q, "Google")]);
   const gst = String(Object.values(g.debug)[0] || "");
-  if (g.all.length || gst.startsWith("200")) return { items: g.all, status: gst };
-  const b = await fetchAll([bingNews(s.q, "Bing")]);
-  const bst = String(Object.values(b.debug)[0] || "");
+  if (g.all.length) return { items: g.all, status: gst };
+  const b = await fetchAll(s.bq.map((q, i) => bingNews(q, "Bing" + (i ? " " + i : ""))));
+  const n = b.all.length;
+  const codes = [...new Set(Object.values(b.debug).map((v) => String(v).split("/")[0]))].join(",");
   // keep the workflow's dead-feed pattern ("503/0") when Bing fails too
-  return { items: b.all, status: b.all.length ? `${gst.split("/")[0]}→bing ${bst}` : bst };
+  return { items: b.all, status: n ? `${gst.split("/")[0]}→bing ${codes}/${n}` : `${codes}/0` };
 }
 
 Deno.serve(async (req) => {
