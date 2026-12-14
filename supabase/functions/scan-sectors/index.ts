@@ -27,6 +27,16 @@ const MAX_AGE_MS = 30 * 864e5;
 
 const ENV = /(climate|environment|conservation|land|mining|mineral|energy|oil|gas|coal|nuclear|carbon|forest|water|wildlife|pollution|plastic|waste|NEMA|EIA|extractive|petroleum|renewable|solar|geotherm|fisher|marine|ocean|biodivers|drought|flood|community)/i;
 const PAST_YEAR = new RegExp(`\\b(20[0-2]\\d)\\b`);
+// Noise that slipped through on 14 Dec 2026, dropped from every stream:
+//  - social posts written in "fancy" Unicode bold/italic letters (𝐍𝐄𝐌𝐀 𝐥𝐚𝐮𝐧𝐜𝐡𝐞𝐬…)
+//  - posts that open with a person's title and name ("Dr. Eng. Festus Ng'eno, Principal Secretary…")
+//  - Facebook / Instagram / TikTok / LinkedIn posts as the source
+const FANCY = /[\u{1D400}-\u{1D7FF}]/u;
+const PERSON_LEAD = /^\s*(?:(?:Dr|Prof|Hon|Eng|Amb|Mr|Mrs|Ms|Rev|Sen|Gen|CS|PS|H\.\s?E)\.?\s+)+[A-Z]/;
+const PROFILE = /^[A-Z][\w.'’-]+(?:\s+[A-Z][\w.'’-]+){1,4},\s+(?:the\s+)?(?:Principal Secretary|Cabinet Secretary|Director|Governor|Senator|CEO|Chair(?:person)?|Head|Minister|Commissioner|Regional Representative)\b/;
+const SOCIAL = /\b(Facebook|Instagram|TikTok|LinkedIn|Threads)\b/i;
+const noise = (title: string, source: string | null) =>
+  FANCY.test(title) || PERSON_LEAD.test(title) || PROFILE.test(title) || (!!source && SOCIAL.test(source));
 const thisYear = new Date().getUTCFullYear();
 
 // q = Google News query; bq = simpler Bing query (Bing News ignores most OR-grouping)
@@ -58,7 +68,9 @@ const SECTORS: Sector[] = [
     q: '(Kenya OR Africa) (grant OR fellowship OR "call for proposals" OR "call for applications" OR funding) (climate OR environment OR "climate justice" OR conservation OR "land rights")',
     keep: (t) => /(grant|fellowship|call for proposal|call for application|applications open|funding|accreditation|sub.grant|\bfund\b|\baward\b|financing)/i.test(t)
       && !/scholarship|bursary|master'?s degree|\bPhD\b/i.test(t)
-      && !(PAST_YEAR.test(t) && Number(t.match(PAST_YEAR)![1]) < thisYear),
+      && !(PAST_YEAR.test(t) && Number(t.match(PAST_YEAR)![1]) < thisYear)
+      // bank / loan / credit deals are not grants for civil society
+      && !/\b(loans?|credit (?:line|facility)|microfinance|lenders?|signs .*deal|SACCOs?|insurance)\b/i.test(t),
   },
 ];
 
@@ -103,7 +115,7 @@ Deno.serve(async (req) => {
         return { headline: title, source: source || (it.source !== "Google" && it.source !== "Bing" ? it.source : null), link: it.link, published: true,
           happened_at: ok ? d!.toISOString() : new Date(now).toISOString(), _age: ok ? now - +d! : 0 };
       })
-      .filter((r) => r._age <= MAX_AGE_MS)
+      .filter((r) => r._age <= MAX_AGE_MS && !noise(r.headline, r.source))
       .slice(0, PER_SECTOR)
       .map(({ _age, ...r }) => r);
     if (!rows.length) continue;
